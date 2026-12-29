@@ -181,7 +181,7 @@ function buildItems() { items = rows.map(function (r) { return { code: cell(r, '
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function calc() {
   var cur = $('cur').value, rate = cur === 'TWD' ? 1 : (num($('rate').value) || 1), mk = 1 + num($('markup').value) / 100, dp = cur === 'JPY' || cur === 'TWD' ? (cur === 'TWD' ? 1 : 0) : 2;
-  var lines = items.map(function (i) { var up = +(i.cost * mk / rate).toFixed(dp); return { i: i, up: up, amt: +(up * i.qty).toFixed(dp) }; });
+  var lines = items.map(function (i) { var raw = i.cost * mk / rate, udp = raw > 0 && raw < 1 ? Math.min(dp + 2, 4) : dp, up = +raw.toFixed(udp); return { i: i, up: up, udp: udp, amt: +(up * i.qty).toFixed(dp) }; });
   var sub = lines.reduce(function (s, l) { return s + l.amt; }, 0), disc = +(sub * num($('disc').value) / 100).toFixed(dp), net = sub - disc, mode = $('tax').value;
   var tax = mode === 'add' ? +(net * 0.05).toFixed(dp) : 0;
   return { cur: cur, dp: dp, lines: lines, sub: sub, disc: disc, tax: tax, total: net + tax, mode: mode };
@@ -200,7 +200,7 @@ function render() {
   h += '<div class="meta"><div><span>' + t.cust + '</span>' + esc($('cust').value) + '</div><div><span>' + t.no + '</span>' + quoteNo() + '</div><div><span>' + t.contact + '</span>' + esc($('contact').value) + '</div><div><span>' + t.date + '</span>' + ($('date').value || '') + '</div><div><span>' + t.terms + '</span>' + esc($('terms').value) + '</div><div><span>' + t.valid + '</span>' + d.toISOString().slice(0, 10) + '</div><div><span>' + t.cur + '</span>' + c.cur + '</div></div>';
   if (!items.length) { $('paper').innerHTML = h + '<div class="empty">' + t.empty + '</div>'; return; }
   h += '<div class="tbl-wrap"><table><thead><tr>' + t.cols.map(function (x, i) { return '<th' + (i >= 3 && i !== 4 ? ' class="n"' : '') + '>' + x + '</th>'; }).join('') + '<th class="rm"></th></tr></thead><tbody>';
-  c.lines.forEach(function (l, k) { h += '<tr><td>' + (k + 1) + '</td><td>' + esc(l.i.code) + '</td><td><b>' + esc(en && l.i.nameEn || l.i.name) + '</b><br><span style="color:var(--muted)">' + esc(en && l.i.specEn || l.i.spec) + '</span></td><td class="n"><input class="q" data-k="' + k + '" value="' + l.i.qty + '" inputmode="numeric"></td><td>' + esc(l.i.unit) + '</td><td class="n">' + fm(l.up, c.dp) + '</td><td class="n">' + fm(l.amt, c.dp) + '</td><td class="rm"><button data-del="' + k + '" title="移除這一列">✕</button></td></tr>'; });
+  c.lines.forEach(function (l, k) { h += '<tr><td>' + (k + 1) + '</td><td>' + esc(l.i.code) + '</td><td><b>' + esc(en && l.i.nameEn || l.i.name) + '</b><br><span style="color:var(--muted)">' + esc(en && l.i.specEn || l.i.spec) + '</span></td><td class="n"><input class="q" data-k="' + k + '" value="' + l.i.qty + '" inputmode="numeric"></td><td>' + esc(l.i.unit) + '</td><td class="n">' + fm(l.up, l.udp) + '</td><td class="n">' + fm(l.amt, c.dp) + '</td><td class="rm"><button data-del="' + k + '" title="移除這一列">✕</button></td></tr>'; });
   h += '</tbody></table></div><div class="sumbox"><table><tr><td>' + t.sub2 + '</td><td class="n">' + fm(c.sub, c.dp) + '</td></tr>';
   if (c.disc) h += '<tr><td>' + t.disc + ' ' + num($('disc').value) + '%</td><td class="n">-' + fm(c.disc, c.dp) + '</td></tr>';
   if (c.mode === 'add') h += '<tr><td>' + t.tax + '</td><td class="n">' + fm(c.tax, c.dp) + '</td></tr>';
