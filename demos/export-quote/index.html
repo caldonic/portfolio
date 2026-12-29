@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外銷自動報價系統（示範）｜ERP 資料 → 運費 → 英文報價單</title>
+<meta name="description" content="示範作品：輸入客戶、料號和老闆的口頭單價，系統查 ERP 資料，自動算包裝、DHL 與海運運費、匯率和貿易條件，產出英文報價單與報價核准單、備料單、出貨準備單。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="demo-bar">示範作品：公司、客戶、料號、價格和運費都是虛構的，資料只存在你的瀏覽器。<a href="../../">← 回作品集</a></div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" fill="#1e5a7a"/><circle cx="20" cy="20" r="7" fill="none" stroke="#fff" stroke-width="3"/></svg>
+      <div><b>台岳扣件工業</b><span>外銷報價系統</span></div>
+    </div>
+    <div class="status"><span class="dot"></span>ERP 模擬連線・唯讀</div>
+  </div>
+  <nav class="wrap tabs" role="tablist" aria-label="功能">
+    <button class="tab on" data-tab="work" role="tab" aria-selected="true">報價作業</button>
+    <button class="tab" data-tab="quotation" role="tab" aria-selected="false">英文報價單</button>
+    <button class="tab" data-tab="internal" role="tab" aria-selected="false">內部單據</button>
+    <button class="tab" data-tab="records" role="tab" aria-selected="false">報價紀錄</button>
+    <button class="tab" data-tab="how" role="tab" aria-selected="false">怎麼運作</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<!-- ============ 報價作業 ============ -->
+<section id="tab-work" class="pane on">
+  <div class="intro">
+    <h1>老闆說一個價，報價單和內部單據自己生出來</h1>
+    <p>選客戶、輸入料號和數量，單價留空就用 ERP 牌價，有口頭價就直接填。系統會查 ERP 的品名、重量和包裝，算好運費和匯率，一鍵產出英文報價單和三張內部單據。</p>
+  </div>
+
+  <div class="grid">
+    <div class="col-main">
+
+      <div class="card">
+        <div class="card-h"><span class="num">1</span><h2>客戶</h2></div>
+        <div class="row2">
+          <label class="fld">客戶
+            <select id="cust"></select>
+          </label>
+          <label class="fld">業務
+            <select id="rep"></select>
+          </label>
+        </div>
+        <dl class="custinfo" id="custinfo"></dl>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="num">2</span><h2>品項</h2>
+          <div class="card-tools"><button class="btn sm ghost" id="sample" type="button">載入範例訂單</button></div>
+        </div>
+        <p class="hint">料號可以打關鍵字，例如「M10」或「不鏽鋼」。單價留空會帶 ERP 牌價（已扣客戶等級折扣），填了就照老闆的價。</p>
+        <datalist id="partlist"></datalist>
+        <div class="lines-head" aria-hidden="true">
+          <span>料號／品名</span><span>數量（支）</span><span>ERP 牌價</span><span>報價單價</span><span>金額</span><span>毛利</span><span></span>
+        </div>
+        <div id="lines"></div>
+        <button class="btn sm ghost add" id="addline" type="button">＋ 加一項</button>
+
+        <details class="erp-log" id="erplog">
+          <summary>看系統怎麼查 ERP（最近一次查詢）</summary>
+          <div id="erplog-body"><p class="hint">輸入料號後，這裡會顯示送到 ERP 的查詢和回來的資料。</p></div>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="num">3</span><h2>出貨方式與貿易條件</h2></div>
+        <div class="seg-wrap">
+          <div class="seg-label">出貨方式</div>
+          <div class="seg" id="method">
+            <button type="button" data-v="sea">海運</button>
+            <button type="button" data-v="dhl">DHL 快遞</button>
+          </div>
+        </div>
+        <div class="seg-wrap">
+          <div class="seg-label">貿易條件</div>
+          <div class="seg" id="terms"></div>
+          <p class="hint" id="termhint"></p>
+        </div>
+        <div class="seg-wrap">
+          <div class="seg-label">運費呈現</div>
+          <div class="seg" id="alloc">
+            <button type="button" data-v="0">運費另列一行</button>
+            <button type="button" data-v="1">分攤進單價</button>
+          </div>
+        </div>
+        <div class="fx">
+          <div class="seg-label">匯率（1 外幣＝新台幣，示範值，可改）</div>
+          <div class="fx-row">
+            <label>USD <input type="number" step="0.01" id="fx-USD"></label>
+            <label>EUR <input type="number" step="0.01" id="fx-EUR"></label>
+            <label>JPY <input type="number" step="0.0001" id="fx-JPY"></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="col-side">
+      <div class="card sticky" id="summary"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 英文報價單 ============ -->
+<section id="tab-quotation" class="pane">
+  <div class="doc-tools">
+    <p class="hint" id="q-note">在「報價作業」按「產生報價單」後，這裡就是要寄給客戶的英文報價單。</p>
+    <button class="btn" type="button" data-print="paper-quotation">列印／存成 PDF</button>
+  </div>
+  <div class="paper-scroll"><article class="paper" id="paper-quotation"></article></div>
+</section>
+
+<!-- ============ 內部單據 ============ -->
+<section id="tab-internal" class="pane">
+  <div class="doc-tools">
+    <div class="seg" id="docsel">
+      <button type="button" data-v="approval" class="on">報價核准單</button>
+      <button type="button" data-v="picking">備料單</button>
+      <button type="button" data-v="shipping">出貨準備單</button>
+    </div>
+    <button class="btn" type="button" id="print-internal">列印這張</button>
+  </div>
+  <div class="paper-scroll">
+    <article class="paper zh" id="paper-approval"></article>
+    <article class="paper zh" id="paper-picking" hidden></article>
+    <article class="paper zh" id="paper-shipping" hidden></article>
+  </div>
+</section>
+
+<!-- ============ 報價紀錄 ============ -->
+<section id="tab-records" class="pane">
+  <div class="doc-tools">
+    <p class="hint">產生過的報價都存在這台電腦的瀏覽器裡。真實上線時會寫進公司自己的資料庫，不會寫回 ERP。</p>
+    <button class="btn sm ghost" type="button" id="reset">還原示範資料</button>
+  </div>
+  <div class="card"><div class="table-x"><table class="tbl" id="records"></table></div></div>
+  <div class="confirm" id="reset-confirm" hidden>
+    <span>確定要清掉所有報價紀錄、回到預設範例嗎？</span>
+    <button class="btn sm danger" type="button" id="reset-yes">清掉</button>
+    <button class="btn sm ghost" type="button" id="reset-no">取消</button>
+  </div>
+</section>
+
+<!-- ============ 怎麼運作 ============ -->
+<section id="tab-how" class="pane">
+  <div class="intro">
+    <h1>真實上線時怎麼接 ERP</h1>
+    <p>這個示範把 ERP 資料放在瀏覽器裡。實際做給工廠時，流程一樣，只是資料改成即時從公司的 ERP 資料庫讀。</p>
+  </div>
+  <ol class="flow">
+    <li><b>老闆給價</b><span>口頭或 LINE 給客戶、料號、數量、單價，業務在這個畫面輸入。</span></li>
+    <li><b>唯讀查 ERP</b><span>用只能讀、不能改的資料庫帳號查料號、重量、包裝、庫存、客戶條件。</span></li>
+    <li><b>自動計算</b><span>包裝箱數與材積、DHL 計費重量、海運 W/M 或整櫃、匯率、FOB／CIF 等條件下的費用。</span></li>
+    <li><b>產出單據</b><span>英文 Quotation 給客戶；報價核准單、備料單、出貨準備單給公司內部。</span></li>
+  </ol>
+  <div class="how-grid">
+    <div class="card">
+      <h2>不會動到 ERP 的原始資料</h2>
+      <ul class="ticks">
+        <li>只建一個唯讀的資料庫帳號，權限只開需要的幾張檢視表。</li>
+        <li>報價紀錄寫在另外一個小資料庫，不寫回 ERP。</li>
+        <li>查詢全部用參數，不拼字串，避免 SQL 注入。</li>
+        <li>運費表、匯率、毛利門檻放在設定檔，業務主管自己就能改。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>查詢長這樣</h2>
+<pre class="code"><code>-- 唯讀帳號 quote_reader 只能讀這張檢視表
+SELECT ItemNo, DescEN, DescZH, HsCode,
+       UnitWeightG, PcsPerCarton,
+       CartonL, CartonW, CartonH, CartonTareKg,
+       StdCostTWD, ListPriceTWD, StockQty, BinLoc
+FROM   dbo.v_QuoteItem
+WHERE  ItemNo = @ItemNo;</code></pre>
+    </div>
+    <div class="card">
+      <h2>使用的技術</h2>
+      <div class="chips"><span>Python</span><span>SQL Server</span><span>pyodbc</span><span>FastAPI</span><span>HTML／CSS／JavaScript</span><span>列印成 PDF</span></div>
+      <p class="hint">repo 裡附 Python 後端範例：唯讀接 SQL Server、運費計算（跟這個畫面用同一份測資驗算）、報價 API。換成 C#／.NET 也可以。</p>
+    </div>
+    <div class="card">
+      <h2>這個示範沒有做的</h2>
+      <ul class="ticks no">
+        <li>沒有真的連 ERP、DHL 或船公司，運費表和匯率是虛構的示範值。</li>
+        <li>沒有寄信，報價單用瀏覽器列印存成 PDF。</li>
+        <li>核准是紙本簽名欄，實際可以改成系統內按核准。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>示範作品｜設計與製作：Joseph</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

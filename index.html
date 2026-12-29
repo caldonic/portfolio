@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joseph｜網站與自動化工具接案作品集</title>
+<meta name="description" content="Joseph 的接案作品集：形象網站（含中日雙語企業站）、一頁式購物網站與後台、ERP 外銷報價自動化、Excel 自動化、接單派工與 LINE 通知、價格爬蟲、Blazor 工單看板。">
+<meta property="og:title" content="Joseph｜網站與自動化工具接案作品集">
+<meta property="og:description" content="形象網站、一頁式購物網站與後台、Excel 自動化工具，手機電腦都好用。">
+<meta property="og:image" content="assets/img/og.jpg">
+<style>
+:root{--ink:#17202b;--muted:#5f6b78;--bg:#f7f6f3;--line:#e4e1db;--accent:#d2693a;--navy:#17202b;--soft:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}[hidden]{display:none!important}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;background:rgba(247,246,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+nav b{font-size:18px;letter-spacing:.04em}nav b span{color:var(--accent)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px}nav ul a{text-decoration:none;color:var(--muted)}nav ul a:hover{color:var(--ink)}
+.hero{padding:76px 0 60px}
+.hero .tag{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--muted);margin-bottom:18px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.3;margin:0 0 18px;letter-spacing:.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:680px;margin:0 0 28px}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:600;font-size:15px}
+.btn.l{background:#fff;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:38px;color:var(--muted);font-size:14px}.facts b{display:block;color:var(--ink);font-size:20px}
+section{padding:66px 0;scroll-margin-top:60px}
+h2{font-size:clamp(24px,3.2vw,32px);margin:0 0 8px}.sub{color:var(--muted);margin:0 0 32px;max-width:640px}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.svc .ic{width:42px;height:42px;border-radius:12px;background:#fbe9e0;color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+.svc h3{margin:0 0 6px;font-size:17px}.svc p{margin:0;color:var(--muted);font-size:14px}
+.work{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;margin-bottom:26px}
+.work:nth-child(even) .shots{order:2}
+.shots{position:relative;padding-right:60px;padding-bottom:30px}
+.shots .d{border-radius:10px;box-shadow:0 12px 40px rgba(20,30,40,.14);border:1px solid var(--line)}
+.shots .m{position:absolute;right:0;bottom:0;width:30%;border-radius:16px;box-shadow:0 12px 30px rgba(20,30,40,.25);border:4px solid #17202b;background:#17202b}
+.work .kind{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.1em}
+.work h3{font-size:24px;margin:4px 0 10px}
+.work dl{margin:0 0 18px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}.work dt{color:var(--muted);white-space:nowrap}.work dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}.chips span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--muted)}
+.work .btn{margin:0 8px 8px 0}.work .btn.l{margin-left:0}
+.why{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.why div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}.why h3{margin:0 0 6px;font-size:17px}.why p{margin:0;color:var(--muted);font-size:15px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:f}.flow div{border-top:3px solid var(--ink);padding-top:14px}.flow div:before{counter-increment:f;content:"STEP " counter(f);font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.1em}.flow h3{margin:2px 0 4px;font-size:17px}.flow p{margin:0;color:var(--muted);font-size:14px}
+.cta{background:var(--navy);color:#fff;border-radius:22px;padding:44px;text-align:center}.cta p{color:#c6ced8;max-width:560px;margin:8px auto 22px}.cta .btn{background:var(--accent)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0}
+@media (max-width:900px){
+  nav ul{display:none}.services{grid-template-columns:1fr 1fr}.work{grid-template-columns:1fr;padding:18px;gap:20px}.work:nth-child(even) .shots{order:0}
+  .why,.flow{grid-template-columns:1fr}.hero{padding:44px 0 36px}section{padding:46px 0}.cta{padding:30px 20px}
+  .btn.l{margin:10px 0 0}
+}
+@media (max-width:520px){.hero h1{font-size:26px}.services{grid-template-columns:1fr}.shots{padding-right:40px;padding-bottom:22px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Joseph<span>.</span></b><ul><li><a href="#services">服務</a></li><li><a href="#works">作品</a></li><li><a href="#why">為什麼找我</a></li><li><a href="#flow">合作流程</a></li></ul></div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="tag">個人接案・全端工程師</span>
+  <h1>幫小店、工作室和工廠，<br>做<em>真的用得上</em>的網站和工具。</h1>
+  <p>我是 Joseph，平常的工作是開發製造業的內部系統和 ERP 資料串接。接案主要做形象網站（含中日雙語）、購物網站加後台、ERP 報價與單據自動化、接單派工和每日 LINE 總結、同業價格爬蟲，以及工廠的工單看板。下面八件作品都可以直接點開來操作。</p>
+  <a class="btn" href="#works">看作品</a><a class="btn l" href="#contact">怎麼聯絡我</a>
+  <div class="facts"><div><b>.NET・Python・JavaScript</b>前後端都自己做</div><div><b>手機優先</b>每件作品手機和電腦都能用</div><div><b>交件附教學</b>交件後你自己會改內容</div></div>
+</div></header>
+
+<section id="services"><div class="wrap">
+  <h2>可以幫你做什麼</h2>
+  <p class="sub">報價依需求而定。把你的需求傳給我，我會在一天內回覆做法和固定總價，不會做到一半追加。</p>
+  <div class="services">
+    <div class="svc"><div class="ic">◎</div><h3>形象網站・作品集</h3><p>企業、工作室、攝影師的介紹網站，可做中日／中英雙語，分類作品、方案價格、聯絡表單。</p></div>
+    <div class="svc"><div class="ic">▤</div><h3>購物網站＋後台</h3><p>一頁式商品頁、購物車、金流串接，後台看訂單、叫貨量和庫存。</p></div>
+    <div class="svc"><div class="ic">⇄</div><h3>Excel 自動化工具</h3><p>報價單、對帳表、出貨單一鍵產生，省掉每天複製貼上的時間。</p></div>
+    <div class="svc"><div class="ic">⚙</div><h3>系統串接與流程自動化</h3><p>表單、資料庫、ERP 之間的資料自動同步，接單派工看板，每天自動發 Email 或 LINE 總結。</p></div>
+  </div>
+</div></section>
+
+<section id="works" style="padding-top:20px"><div class="wrap">
+  <h2>作品</h2>
+  <p class="sub">以下是照常見委託做的示範作品，品牌和資料都是虛構的，功能都是真的，可以點進去用手機或電腦操作看看。</p>
+
+  <div class="work">
+    <div class="shots"><img class="d" src="assets/img/export-quote-doc.jpg" alt="外銷自動報價系統產出的英文報價單" loading="lazy"></div>
+    <div>
+      <div class="kind">ERP 資料自動化</div><h3>外銷自動報價系統</h3>
+      <dl><dt>需求</dt><dd>老闆口頭給價後，業務要查 ERP 的品名、重量和包裝，自己算 DHL 或海運運費、匯率和 FOB／CIF，再打英文報價單和兩三張內部單據。</dd>
+      <dt>做法</dt><dd>選客戶、輸入料號和數量，系統用唯讀帳號查 ERP，自動算箱數材積、運費、保險和匯率，一鍵產出英文 Quotation、報價核准單、備料單和出貨準備單；毛利太低會自動要求主管核准。</dd></dl>
+      <div class="chips"><span>唯讀接 SQL Server ERP</span><span>DHL／海運運費試算</span><span>FOB・CFR・CIF・DAP</span><span>多幣別匯率</span><span>英文報價單 PDF</span><span>Python 後端範例</span></div>
+      <a class="btn" href="demos/export-quote/index.html" target="_blank" rel="noopener">打開報價系統</a>
+    </div>
+  </div>
+
+  <div class="work">
+    <div class="shots"><svg class="d" viewBox="0 0 640 400" role="img" aria-label="中日雙語企業網站的示意圖" style="width:100%;height:auto;background:#fff">
+      <rect width="640" height="400" fill="#f4f7fb"/>
+      <rect width="640" height="54" fill="#fff"/><rect y="54" width="640" height="1" fill="#e1e6ee"/>
+      <circle cx="40" cy="27" r="14" fill="#24467a"/><rect x="62" y="18" width="78" height="10" rx="5" fill="#18222f"/><rect x="62" y="32" width="52" height="7" rx="3.5" fill="#9aa6b5"/>
+      <rect x="500" y="14" width="120" height="26" rx="13" fill="#fff" stroke="#e1e6ee"/><rect x="503" y="17" width="54" height="20" rx="10" fill="#24467a"/>
+      <text x="530" y="31" font-size="11" fill="#fff" text-anchor="middle" font-family="sans-serif">中文</text><text x="588" y="31" font-size="11" fill="#5b6878" text-anchor="middle" font-family="sans-serif">日本語</text>
+      <rect x="40" y="98" width="130" height="20" rx="10" fill="#e6ecf5"/>
+      <rect x="40" y="134" width="270" height="22" rx="6" fill="#18222f"/><rect x="40" y="166" width="220" height="22" rx="6" fill="#18222f"/>
+      <rect x="40" y="206" width="280" height="9" rx="4.5" fill="#c3ccd8"/><rect x="40" y="224" width="250" height="9" rx="4.5" fill="#c3ccd8"/>
+      <rect x="40" y="256" width="120" height="38" rx="9" fill="#24467a"/><rect x="172" y="256" width="120" height="38" rx="9" fill="#fff" stroke="#e1e6ee"/>
+      <rect x="40" y="320" width="3" height="40" fill="#c98a1e"/><rect x="52" y="324" width="50" height="12" rx="3" fill="#18222f"/><rect x="52" y="344" width="64" height="8" rx="4" fill="#9aa6b5"/>
+      <rect x="150" y="320" width="3" height="40" fill="#c98a1e"/><rect x="162" y="324" width="50" height="12" rx="3" fill="#18222f"/><rect x="162" y="344" width="64" height="8" rx="4" fill="#9aa6b5"/>
+      <g transform="translate(470 220)"><circle r="96" fill="#24467a"/><circle r="56" fill="#f4f7fb"/><circle r="22" fill="#c98a1e"/></g>
+      <g transform="translate(560 120)"><circle r="42" fill="#c98a1e"/><circle r="20" fill="#f4f7fb"/></g>
+    </svg></div>
+    <div>
+      <div class="kind">形象網站・中日雙語</div><h3>日系公司中日雙語企業網站</h3>
+      <dl><dt>需求</dt><dd>日本公司的台灣分公司，網站要給日本總公司和台灣客戶看，中日兩版常常一邊改了、另一邊忘了改，手機上也不好找聯絡方式。</dd>
+      <dt>做法</dt><dd>一個網址右上角一按切換中文和日文，所有文字放在同一個檔案、中日並排，改字不用動版面；產品分類篩選、沿革、據點圖，聯絡表單可選回覆語言，從產品卡一鍵帶入詢問內容。</dd></dl>
+      <div class="chips"><span>中文／日本語切換</span><span>記住訪客語言</span><span>文字與版面分開</span><span>產品分類篩選</span><span>示意聯絡表單</span><span>免費主機可上線</span></div>
+      <a class="btn" href="demos/corporate/index.html" target="_blank" rel="noopener">打開示範網站</a><a class="btn l" href="demos/corporate/index.html?lang=ja" target="_blank" rel="noopener">日本語で見る</a>
+    </div>
+  </div>
+
+  <div class="work">
+    <div class="shots"><img class="d" src="assets/img/studio-desktop.jpg" alt="攝影師形象網站電腦版畫面" loading="lazy"><img class="m" src="assets/img/studio-mobile.jpg" alt="攝影師形象網站手機版畫面" loading="lazy"></div>
+    <div>
+      <div class="kind">形象網站</div><h3>攝影師作品集網站</h3>
+      <dl><dt>需求</dt><dd>攝影師想依活動、親子、運動分類放作品，客人看完能直接填預約表單，之後自己換照片、不付月費。</dd>
+      <dt>做法</dt><dd>分類作品牆和放大瀏覽、公開方案價格、預約流程與常見問題；換作品只要換照片檔、改一行設定。</dd></dl>
+      <div class="chips"><span>響應式設計</span><span>分類作品牆</span><span>圖片放大瀏覽</span><span>Google 表單串接</span><span>免費主機可上線</span></div>
+      <a class="btn" href="demos/studio/index.html" target="_blank" rel="noopener">打開示範網站</a>
+    </div>
+  </div>
+
+  <div class="work">
+    <div class="shots"><img class="d" src="assets/img/shop-desktop.jpg" alt="髮品購物網站電腦版畫面" loading="lazy"><img class="m" src="assets/img/admin-mobile.jpg" alt="店家後台手機版畫面" loading="lazy"></div>
+    <div>
+      <div class="kind">購物網站＋後台</div><h3>髮品一頁式購物網站與叫貨後台</h3>
+      <dl><dt>需求</dt><dd>髮品商要賣給一般客人，也要讓合作髮廊用批發價叫貨，並且隨時知道每個品項叫了多少、庫存夠不夠。</dd>
+      <dt>做法</dt><dd>零售和沙龍批發兩種價格、最低叫貨量、購物車與結帳流程；後台有訂單狀態管理、各品項叫貨統計、低庫存提醒和匯出 Excel。</dd></dl>
+      <div class="chips"><span>購物車與結帳</span><span>批發價與最低叫貨量</span><span>訂單管理</span><span>叫貨統計</span><span>庫存提醒</span><span>金流串接（綠界、藍新等）</span></div>
+      <a class="btn" href="demos/shop/index.html" target="_blank" rel="noopener">打開購物網站</a><a class="btn l" href="demos/shop/admin.html" target="_blank" rel="noopener">打開店家後台</a>
+    </div>
+  </div>
+
+  <div class="work">
+    <div class="shots"><svg class="d" viewBox="0 0 640 400" role="img" aria-label="派工看板與每日總結的示意圖" style="width:100%;height:auto;background:#fff">
+      <rect width="640" height="400" fill="#f4f6f4"/>
+      <rect width="640" height="48" fill="#fff"/><rect y="48" width="640" height="1" fill="#dde3df"/>
+      <rect x="20" y="12" width="24" height="24" rx="6" fill="#1f6f5c"/><rect x="54" y="16" width="70" height="9" rx="4.5" fill="#1b2530"/><rect x="54" y="29" width="50" height="6" rx="3" fill="#9aa6b5"/>
+      <g font-family="sans-serif" font-size="11" fill="#1b2530">
+        <rect x="20" y="66" width="128" height="316" rx="10" fill="#e9eeeb"/><text x="30" y="86">新需求</text>
+        <rect x="158" y="66" width="128" height="316" rx="10" fill="#e9eeeb"/><text x="168" y="86">已聯絡</text>
+        <rect x="296" y="66" width="128" height="316" rx="10" fill="#e9eeeb"/><text x="306" y="86">已排程</text>
+      </g>
+      <g fill="#fff" stroke="#dde3df">
+        <rect x="28" y="96" width="112" height="66" rx="8"/><rect x="28" y="170" width="112" height="66" rx="8" stroke="#e6b3ab"/><rect x="28" y="244" width="112" height="66" rx="8"/>
+        <rect x="166" y="96" width="112" height="76" rx="8"/><rect x="166" y="180" width="112" height="76" rx="8"/>
+        <rect x="304" y="96" width="112" height="86" rx="8"/><rect x="304" y="190" width="112" height="86" rx="8"/>
+      </g>
+      <g fill="#1f6f5c"><rect x="38" y="122" width="70" height="7" rx="3.5"/><rect x="38" y="196" width="60" height="7" rx="3.5"/><rect x="38" y="270" width="76" height="7" rx="3.5"/><rect x="176" y="122" width="66" height="7" rx="3.5"/><rect x="176" y="206" width="70" height="7" rx="3.5"/><rect x="314" y="122" width="72" height="7" rx="3.5"/><rect x="314" y="216" width="64" height="7" rx="3.5"/></g>
+      <rect x="28" y="170" width="3" height="66" fill="#b5483b"/>
+      <g fill="#1b2530"><rect x="38" y="106" width="44" height="8" rx="4"/><rect x="38" y="180" width="40" height="8" rx="4"/><rect x="38" y="254" width="48" height="8" rx="4"/><rect x="176" y="106" width="44" height="8" rx="4"/><rect x="176" y="190" width="40" height="8" rx="4"/><rect x="314" y="106" width="48" height="8" rx="4"/><rect x="314" y="200" width="40" height="8" rx="4"/></g>
+      <rect x="446" y="60" width="174" height="322" rx="22" fill="#1b2530"/>
+      <rect x="454" y="96" width="158" height="278" rx="4" fill="#cfdbe6"/>
+      <rect x="464" y="112" width="132" height="168" rx="10" fill="#fff"/>
+      <g fill="#c3ccd8"><rect x="474" y="126" width="90" height="8" rx="4" fill="#1b2530"/><rect x="474" y="146" width="108" height="6" rx="3"/><rect x="474" y="160" width="96" height="6" rx="3"/><rect x="474" y="174" width="104" height="6" rx="3"/><rect x="474" y="196" width="110" height="6" rx="3" fill="#e6b3ab"/><rect x="474" y="218" width="80" height="6" rx="3"/><rect x="474" y="232" width="100" height="6" rx="3"/><rect x="474" y="254" width="92" height="6" rx="3" fill="#1f6f5c"/></g>
+      <circle cx="533" cy="78" r="4" fill="#3a4654"/>
+    </svg></div>
+    <div>
+      <div class="kind">流程自動化</div><h3>修繕接單、派工與每日 LINE 總結</h3>
+      <dl><dt>需求</dt><dd>水電、裝潢、冷氣這類小老闆，每天回十幾則「大概多少錢」，需求散在 LINE 和電話裡，師傅每天打來問明天去哪裡。</dd>
+      <dt>做法</dt><dd>客人線上填需求單，當下看到估價區間；送出後變成派工看板上的一張卡，排程時選師傅和日期；每天晚上自動整理一則總結推到老闆的 LINE。</dd></dl>
+      <div class="chips"><span>即時估價區間</span><span>派工看板</span><span>超過 24 小時未聯絡提醒</span><span>每日 LINE 總結</span><span>Python 排程範例</span></div>
+      <a class="btn" href="demos/service/index.html" target="_blank" rel="noopener">打開示範系統</a>
+    </div>
+  </div>
+
+  <div class="work">
+    <div class="shots"><img class="d" src="assets/img/quote-desktop.jpg" alt="報價單工具電腦版畫面" loading="lazy"><img class="m" src="assets/img/quote-mobile.jpg" alt="報價單工具手機版畫面" loading="lazy"></div>
+    <div>
+      <div class="kind">自動化工具</div><h3>Excel 一鍵轉報價單</h3>
+      <dl><dt>需求</dt><dd>外銷業務每次報價都要從料號價格表複製到 Word，再手算匯率、加成和稅，一張要半小時，還常算錯。</dd>
+      <dt>做法</dt><dd>把現有的 Excel 或 CSV 拖進來，自動對應欄位；選客戶、幣別和加成，馬上產生中英文報價單，可列印、存 PDF 或匯出 Excel。檔案只在瀏覽器裡處理，不會上傳。</dd></dl>
+      <div class="chips"><span>讀 Excel / CSV（含 Big5）</span><span>中英文報價單</span><span>多幣別與匯率</span><span>含稅・未稅・零稅率</span><span>列印成 PDF</span></div>
+      <a class="btn" href="demos/quote/index.html" target="_blank" rel="noopener">打開報價工具</a>
+    </div>
+  </div>
+  <div class="work">
+    <div class="shots"><svg class="d" viewBox="0 0 640 400" role="img" aria-label="同業價格追蹤儀表板的示意圖" style="width:100%;height:auto;background:#fff">
+      <rect width="640" height="400" fill="#f6f4f1"/>
+      <rect width="640" height="48" fill="#fff"/><rect y="48" width="640" height="1" fill="#e3ddd6"/>
+      <rect x="20" y="12" width="24" height="24" rx="6" fill="#8a4b2a"/><rect x="54" y="16" width="80" height="9" rx="4.5" fill="#1f1b18"/><rect x="54" y="29" width="56" height="6" rx="3" fill="#a39a92"/>
+      <g fill="#fff" stroke="#e3ddd6"><rect x="20" y="64" width="140" height="62" rx="10"/><rect x="170" y="64" width="140" height="62" rx="10"/><rect x="320" y="64" width="140" height="62" rx="10"/><rect x="470" y="64" width="150" height="62" rx="10"/></g>
+      <g fill="#1f1b18"><rect x="32" y="94" width="60" height="14" rx="4"/><rect x="182" y="94" width="48" height="14" rx="4"/><rect x="332" y="94" width="52" height="14" rx="4"/><rect x="482" y="94" width="70" height="14" rx="4"/></g>
+      <g fill="#a39a92"><rect x="32" y="76" width="50" height="7" rx="3.5"/><rect x="182" y="76" width="60" height="7" rx="3.5"/><rect x="332" y="76" width="56" height="7" rx="3.5"/><rect x="482" y="76" width="64" height="7" rx="3.5"/></g>
+      <rect x="20" y="140" width="600" height="244" rx="12" fill="#fff" stroke="#e3ddd6"/>
+      <g stroke="#ece7e1"><line x1="56" x2="520" y1="180" y2="180"/><line x1="56" x2="520" y1="240" y2="240"/><line x1="56" x2="520" y1="300" y2="300"/><line x1="56" x2="520" y1="360" y2="360"/></g>
+      <g fill="none" stroke-width="3" stroke-linejoin="round">
+        <path d="M56 250H160V250H260V262H520" stroke="#257de0"/>
+        <path d="M56 214H120V290H200V214H330V214H420V300H520" stroke="#f47230"/>
+        <path d="M56 230H180V230H300V196H400V196H520" stroke="#00b894"/>
+        <path d="M56 276H150V276H240V310H310V276H460V320H520" stroke="#f2a600"/>
+      </g>
+      <g font-family="sans-serif" font-size="13" fill="#1f1b18" font-weight="600"><text x="530" y="266">我們</text><text x="530" y="304">同業 A</text><text x="530" y="200">同業 B</text><text x="530" y="326">同業 C</text></g>
+    </svg></div>
+    <div>
+      <div class="kind">爬蟲・資料整理</div><h3>同業價格追蹤儀表板</h3>
+      <dl><dt>需求</dt><dd>網路小店每天要一家一家點進同業網站看價格，同業促銷常常最後才知道，抓下來的價格散在好幾個 Excel。</dd>
+      <dt>做法</dt><dd>程式每天定時抓同業的公開售價，跟前一天比出降價、漲價；儀表板有比價表、30 天價格走勢、排程紀錄，一鍵匯出 Excel。附 Python 爬蟲範例：先讀 robots.txt、放慢速度、失敗重試。</dd></dl>
+      <div class="chips"><span>Python 爬蟲</span><span>遵守 robots.txt</span><span>價格變動比對</span><span>價格走勢圖</span><span>匯出 Excel</span><span>排程紀錄</span></div>
+      <a class="btn" href="demos/scraper/index.html" target="_blank" rel="noopener">打開儀表板</a>
+    </div>
+  </div>
+
+  <div class="work">
+    <div class="shots"><svg class="d" viewBox="0 0 640 400" role="img" aria-label="工單進度看板的示意圖" style="width:100%;height:auto;background:#fff">
+      <rect width="640" height="400" fill="#f2f4f7"/>
+      <rect width="640" height="48" fill="#fff"/><rect y="48" width="640" height="1" fill="#dce2e9"/>
+      <rect x="20" y="12" width="24" height="24" rx="6" fill="#2b5d8a"/><rect x="54" y="16" width="70" height="9" rx="4.5" fill="#18212b"/><rect x="54" y="29" width="60" height="6" rx="3" fill="#9aa6b5"/>
+      <rect x="20" y="62" width="600" height="40" rx="10" fill="#fbeae7" stroke="#efc9c2"/><rect x="34" y="76" width="130" height="10" rx="5" fill="#b5483b"/><rect x="176" y="78" width="260" height="7" rx="3.5" fill="#d9a49b"/>
+      <g fill="#fff" stroke="#dce2e9">
+        <rect x="20" y="116" width="294" height="128" rx="12"/><rect x="326" y="116" width="294" height="128" rx="12"/>
+        <rect x="20" y="256" width="294" height="128" rx="12"/><rect x="326" y="256" width="294" height="128" rx="12"/>
+      </g>
+      <g><rect x="20" y="116" width="4" height="128" fill="#b5483b"/><rect x="326" y="116" width="4" height="128" fill="#d9a21b"/><rect x="20" y="256" width="4" height="128" fill="#2f7a4a"/><rect x="326" y="256" width="4" height="128" fill="#2f7a4a"/></g>
+      <g fill="#18212b"><rect x="36" y="130" width="70" height="10" rx="5"/><rect x="342" y="130" width="70" height="10" rx="5"/><rect x="36" y="270" width="70" height="10" rx="5"/><rect x="342" y="270" width="70" height="10" rx="5"/></g>
+      <g fill="#eef1f4"><rect x="36" y="156" width="262" height="10" rx="5"/><rect x="342" y="156" width="262" height="10" rx="5"/><rect x="36" y="296" width="262" height="10" rx="5"/><rect x="342" y="296" width="262" height="10" rx="5"/></g>
+      <g fill="#2b5d8a"><rect x="36" y="156" width="80" height="10" rx="5"/><rect x="342" y="156" width="180" height="10" rx="5"/><rect x="36" y="296" width="220" height="10" rx="5"/><rect x="342" y="296" width="150" height="10" rx="5"/></g>
+      <g fill="#18212b"><rect x="160" y="151" width="2" height="20"/><rect x="540" y="151" width="2" height="20"/><rect x="240" y="291" width="2" height="20"/><rect x="480" y="291" width="2" height="20"/></g>
+      <g fill="#e4edf5"><rect x="36" y="190" width="48" height="36" rx="7"/><rect x="88" y="190" width="48" height="36" rx="7"/><rect x="342" y="190" width="48" height="36" rx="7"/><rect x="394" y="190" width="48" height="36" rx="7"/><rect x="446" y="190" width="48" height="36" rx="7"/><rect x="36" y="330" width="48" height="36" rx="7"/><rect x="88" y="330" width="48" height="36" rx="7"/><rect x="140" y="330" width="48" height="36" rx="7"/><rect x="342" y="330" width="48" height="36" rx="7"/><rect x="394" y="330" width="48" height="36" rx="7"/></g>
+      <g fill="#fff" stroke="#2b5d8a" stroke-width="2"><rect x="140" y="190" width="48" height="36" rx="7"/><rect x="498" y="190" width="48" height="36" rx="7"/><rect x="192" y="330" width="48" height="36" rx="7"/><rect x="446" y="330" width="48" height="36" rx="7"/></g>
+    </svg></div>
+    <div>
+      <div class="kind">.NET・Blazor</div><h3>小工廠工單與報工看板</h3>
+      <dl><dt>需求</dt><dd>加工廠的進度寫在白板和紙本日報，業務問交期要跑現場一站一站問，快趕不上時才發現。</dd>
+      <dt>做法</dt><dd>現場用手機報工，不能報超過上一站的數量；看板顯示每張工單在哪一站、應有進度和實際進度，落後的標注意或延遲並推算完成日。附 Blazor Server（.NET 8）版原始碼和 xUnit 測試，兩個版本用同一份案例對答案。</dd></dl>
+      <div class="chips"><span>Blazor Server</span><span>.NET 8</span><span>手機報工</span><span>延遲提醒</span><span>站別產量</span><span>xUnit＋GitHub Actions</span></div>
+      <a class="btn" href="demos/workorder/index.html" target="_blank" rel="noopener">打開看板</a>
+    </div>
+  </div>
+
+  <!-- 作品區結尾：要加新作品時，把區塊貼在這一行上面 -->
+</div></section>
+
+<section id="why" style="padding-top:20px"><div class="wrap">
+  <h2>為什麼找我</h2>
+  <p class="sub">我自己就在寫企業系統，習慣先把流程弄清楚再動手。</p>
+  <div class="why">
+    <div><h3>先懂你的流程，再寫程式</h3><p>平常做的是工廠內部系統和 ERP 串接，叫貨、庫存、報價、出貨這些流程我聽得懂，不用你從頭解釋。</p></div>
+    <div><h3>不綁月費</h3><p>能放免費主機的就放免費主機。網站、程式和帳號都在你名下，以後換人維護也沒問題。</p></div>
+    <div><h3>每週看得到進度</h3><p>開發期間每週給你一個可以點的版本，有不對的地方早點改，不會等到最後才發現。</p></div>
+    <div><h3>交件後你自己會改</h3><p>交件附操作說明和一次線上教學，換照片、改價格、改文字不用再找人。</p></div>
+  </div>
+</div></section>
+
+<section id="flow" style="padding-top:20px"><div class="wrap">
+  <h2>合作流程</h2>
+  <p class="sub">全程可以線上進行。</p>
+  <div class="flow">
+    <div><h3>聊需求</h3><p>傳需求給我，或約 15 分鐘電話，看參考網站和你現在的做法。</p></div>
+    <div><h3>固定總價報價</h3><p>一天內回覆做法、時程和總價，範圍寫清楚，不會中途追加。</p></div>
+    <div><h3>開發與試用</h3><p>每週給你試用版本，依回饋調整。</p></div>
+    <div><h3>上線與教學</h3><p>幫你上線、設定網址，教你自己更新內容。</p></div>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:20px"><div class="wrap">
+  <div class="cta">
+    <h2>有想做的網站或工具嗎？</h2>
+    <p>請直接在 PRO360 傳訊息給我，附上你的需求或參考網站，我會在一天內回覆。</p>
+    <!-- 想放 Email 或 LINE 的話，把下一行的 href 和文字換掉，再拿掉 hidden 就會顯示 -->
+    <a class="btn" href="mailto:you@example.com" hidden>寫信給我</a>
+  </div>
+</div></section>
+
+<footer>© Joseph｜本頁作品為示範用途，品牌、商品與資料皆為虛構。</footer>
+</body>
+</html>

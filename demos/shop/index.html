@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沐光髮研 MUGUANG Hair Lab｜沙龍級髮品（示範購物網站）</title>
+<style>
+:root{--ink:#22252a;--muted:#6f747c;--bg:#fbfaf8;--line:#e7e3dd;--accent:#2f5d50;--accent2:#e6efe9;--warn:#b5483b}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+button,input,select,textarea{font-family:inherit;font-size:15px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+.demo-note{background:#fff3e6;border-bottom:1px dashed #e0b48f;color:#8a5a3a;font-size:13px;text-align:center;padding:7px 12px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:20}
+.bar{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.logo{font-weight:800;letter-spacing:.06em;font-size:18px}.logo span{color:var(--accent)}
+.cart-btn{position:relative;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;font-weight:600}
+.cart-btn b{position:absolute;top:-6px;right:-6px;background:var(--warn);color:#fff;border-radius:999px;font-size:12px;min-width:20px;height:20px;line-height:20px;text-align:center}
+.hero{background:linear-gradient(120deg,#e6efe9,#f6efe6);padding:56px 0 46px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(28px,4.4vw,44px);line-height:1.3;margin:0 0 12px}
+.hero p{color:var(--muted);margin:0 0 20px;max-width:520px}
+.badges{display:flex;gap:10px;flex-wrap:wrap}.badges span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px}
+.hero-art{display:flex;justify-content:center;gap:6px}.hero-art img{width:31%;max-width:150px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.mode{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:30px 0 16px}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;padding:7px 16px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--accent);color:#fff}
+.cats{display:flex;gap:8px;flex-wrap:wrap}.cats button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer}.cats button.on{border-color:var(--ink);font-weight:700}
+.tip{background:var(--accent2);color:var(--accent);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:16px;display:none}.tip.show{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:50px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1/1;display:block}
+.card .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:15px;margin:0;line-height:1.4}.card .cat{font-size:12px;color:var(--muted)}
+.card .pr{font-weight:800;font-size:18px}.card .pr s{color:var(--muted);font-weight:400;font-size:13px;margin-left:6px}
+.card select{width:100%;padding:7px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.row{display:flex;gap:8px;align-items:center;margin-top:auto}
+.qty{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.qty button{border:0;background:#f4f2ef;width:30px;cursor:pointer}.qty input{width:42px;border:0;text-align:center}
+.add{flex:1;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px;cursor:pointer;font-weight:600}
+.low{font-size:12px;color:var(--warn)}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:56px}.why div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}.why h4{margin:0 0 4px}.why p{margin:0;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}footer a{color:var(--accent)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:40;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.1)}
+.drawer.open{transform:none}.shade{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:30;display:none}.shade.open{display:block}
+.drawer .h{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.drawer .list{flex:1;overflow:auto;padding:8px 18px}
+.ci{display:grid;grid-template-columns:56px 1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}.ci img{width:56px;border-radius:8px}.ci small{color:var(--muted)}
+.ci .rm{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13px}
+.drawer .f{padding:16px 18px;border-top:1px solid var(--line)}
+.sum{display:flex;justify-content:space-between;margin:4px 0;color:var(--muted)}.sum.t{color:var(--ink);font-weight:800;font-size:18px}
+.big{width:100%;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:13px;font-weight:700;cursor:pointer;margin-top:10px}
+.big:disabled{opacity:.4;cursor:not-allowed}
+.x{border:0;background:none;font-size:22px;cursor:pointer}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.4)}.modal.open{display:flex}
+.box{background:#fff;border-radius:16px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:22px}
+.box h3{margin:0 0 14px}.fld{margin-bottom:12px}.fld label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.fld input,.fld textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opts label{border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:14px;color:var(--ink)}.opts input{margin-right:6px}
+.paynote{background:#fff3e6;color:#8a5a3a;border-radius:8px;padding:10px 12px;font-size:13px;margin:6px 0 12px}
+.ok{text-align:center}.ok .no{font-size:22px;font-weight:800;color:var(--accent);margin:6px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.3s;z-index:60;pointer-events:none}.toast.show{opacity:1}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.hero .wrap{grid-template-columns:1fr}.why{grid-template-columns:1fr}.hero{padding:34px 0}}
+@media (max-width:420px){.card .b{padding:10px}.card h3{font-size:14px}.row{flex-direction:column;align-items:stretch}.qty{justify-content:space-between}.qty input{flex:1}}
+.demo-bar{background:#17202b;color:#e9edf2;font-size:13px;padding:7px 16px;text-align:center;line-height:1.6}.demo-bar a{color:#f4b393;margin-left:10px;text-decoration:none}@media print{.demo-bar{display:none!important}}
+</style>
+</head>
+<body>
+<div class="demo-bar">示範作品：品牌、商品、價格都是虛構的，結帳不會扣款。<a href="../../">← 回作品集</a></div>
+<header><div class="wrap bar">
+  <div class="logo">沐光髮研 <span>MUGUANG</span></div>
+  <button class="cart-btn" onclick="openCart()">購物車 <b id="cnt">0</b></button>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>沙龍在用的髮品，<br>在家也買得到。</h1>
+    <p>染膏、護髮、燙髮劑一站購足。髮廊夥伴切換「沙龍批發」即可看批發價，達最低量直接叫貨。</p>
+    <div class="badges"><span>滿 NT$1,500 免運</span><span>下午 3 點前下單當天出貨</span><span>7-11 取貨</span></div>
+  </div>
+  <div class="hero-art" id="heroArt"></div>
+</div></div>
+
+<main class="wrap">
+  <div class="mode">
+    <div class="seg" id="seg"><button data-m="retail" class="on">一般購買</button><button data-m="salon">沙龍批發</button></div>
+    <div class="cats" id="cats"></div>
+  </div>
+  <div class="tip" id="tip">批發模式：顯示批發價，每項商品有最低叫貨量，數量會自動帶入。實際上線時，批發價只對審核過的髮廊帳號開放。</div>
+  <div class="grid" id="grid"></div>
+  <div class="why">
+    <div><h4>原廠公司貨</h4><p>每批附效期，標示清楚，染膏保存期限至少 18 個月。</p></div>
+    <div><h4>髮廊叫貨更省事</h4><p>常用品項存成清單，下次一鍵再訂；後台看得到每月叫貨量。</p></div>
+    <div><h4>手機下單</h4><p>整個網站一頁搞定，手機上也能快速找到色號下單。</p></div>
+  </div>
+</main>
+<footer><div class="wrap">© 沐光髮研 MUGUANG（虛構品牌，作品集示範）｜網站設計與製作：Joseph｜<a href="admin.html">查看店家後台示範 →</a></div></footer>
+
+<div class="shade" id="shade" onclick="closeAll()"></div>
+<aside class="drawer" id="drawer">
+  <div class="h"><b>購物車</b><button class="x" onclick="closeAll()" aria-label="關閉">✕</button></div>
+  <div class="list" id="list"></div>
+  <div class="f">
+    <div class="sum"><span>小計</span><span id="sub">NT$0</span></div>
+    <div class="sum"><span>運費</span><span id="shipfee">NT$0</span></div>
+    <div class="sum t"><span>合計</span><span id="tot">NT$0</span></div>
+    <button class="big" id="goCheck" onclick="openCheckout()">前往結帳</button>
+  </div>
+</aside>
+
+<div class="modal" id="checkout"><div class="box">
+  <h3>填寫訂購資料</h3>
+  <div class="fld"><label>收件人姓名（或髮廊名稱）</label><input id="fName" placeholder="例：王小姐"></div>
+  <div class="fld"><label>手機</label><input id="fPhone" inputmode="tel" placeholder="09xx-xxx-xxx"></div>
+  <div class="fld"><label>取貨方式</label><div class="opts"><label><input type="radio" name="ship" value="宅配" checked>宅配到府</label><label><input type="radio" name="ship" value="7-11 取貨">7-11 取貨</label></div></div>
+  <div class="fld"><label>地址或取貨門市</label><input id="fAddr" placeholder="示範用，可隨意填"></div>
+  <div class="fld"><label>付款方式</label><div class="opts"><label><input type="radio" name="pay" value="信用卡" checked>信用卡</label><label><input type="radio" name="pay" value="ATM 轉帳">ATM 轉帳</label><label><input type="radio" name="pay" value="貨到付款">貨到付款</label></div></div>
+  <div class="paynote">示範網站不會扣款。正式上線時，這一步會轉到綠界或藍新等金流的付款頁，信用卡資料由金流公司處理，網站本身不會經手。</div>
+  <div class="fld"><label>備註</label><textarea id="fNote" rows="2" placeholder="例：請附發票"></textarea></div>
+  <div class="sum t"><span>應付金額</span><span id="payTot"></span></div>
+  <button class="big" onclick="placeOrder()">送出訂單（示範）</button>
+  <button class="big" style="background:#fff;color:var(--ink);border:1px solid var(--line)" onclick="closeAll()">回購物車</button>
+</div></div>
+
+<div class="modal" id="done"><div class="box ok">
+  <h3>訂單已成立</h3><div>訂單編號</div><div class="no" id="doneNo"></div>
+  <p style="color:var(--muted)">正式網站會寄出確認信與簡訊。這筆示範訂單已經出現在店家後台，可以點下面按鈕去看。</p>
+  <a class="big" style="display:block;text-decoration:none" href="admin.html">打開店家後台</a>
+  <button class="big" style="background:#fff;color:var(--ink);border:1px solid var(--line)" onclick="closeAll()">繼續逛</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+var mode = 'retail', cat = '全部', cart = JSON.parse(localStorage.getItem('demo-hairlab-cart') || '[]');
+var $ = function (id) { return document.getElementById(id); };
+$('heroArt').innerHTML = [0, 2, 6].map(function (i) { return '<img src="' + productSVG(PRODUCTS[i]) + '" alt="">'; }).join('');
+var cats = ['全部'].concat(PRODUCTS.map(function (p) { return p.cat; }).filter(function (c, i, a) { return a.indexOf(c) === i; }));
+$('cats').innerHTML = cats.map(function (c) { return '<button class="' + (c === cat ? 'on' : '') + '">' + c + '</button>'; }).join('');
+$('cats').onclick = function (e) { if (e.target.tagName !== 'BUTTON') return; cat = e.target.textContent; [].forEach.call(this.children, function (b) { b.classList.toggle('on', b === e.target); }); render(); };
+$('seg').onclick = function (e) { var m = e.target.dataset.m; if (!m) return; mode = m; [].forEach.call(this.children, function (b) { b.classList.toggle('on', b === e.target); }); $('tip').classList.toggle('show', mode === 'salon'); render(); renderCart(); };
+var stock = loadStock();
+function render() {
+  $('grid').innerHTML = PRODUCTS.filter(function (p) { return cat === '全部' || p.cat === cat; }).map(function (p) {
+    var salon = mode === 'salon', price = salon ? p.whole : p.price;
+    return '<div class="card" data-id="' + p.id + '"><img src="' + productSVG(p) + '" alt="' + p.name + '"><div class="b"><span class="cat">' + p.cat + '</span><h3>' + p.name + '</h3>' +
+      '<div class="pr">' + money(price) + (salon ? '<s>' + money(p.price) + '</s>' : '') + '</div>' +
+      (salon ? '<span class="cat">最低叫貨 ' + p.min + ' 件</span>' : '') +
+      (p.opts.length ? '<select>' + p.opts.map(function (o) { return '<option>' + o + '</option>'; }).join('') + '</select>' : '') +
+      (stock[p.id] < p.safe ? '<span class="low">庫存少，剩 ' + stock[p.id] + ' 件</span>' : '') +
+      '<div class="row"><div class="qty"><button data-d="-1" aria-label="減少">−</button><input value="' + (salon ? p.min : 1) + '" inputmode="numeric" aria-label="數量"><button data-d="1" aria-label="增加">＋</button></div><button class="add">加入購物車</button></div></div></div>';
+  }).join('');
+}
+$('grid').onclick = function (e) {
+  var card = e.target.closest('.card'); if (!card) return;
+  var p = PRODUCTS.filter(function (x) { return x.id === card.dataset.id; })[0], inp = card.querySelector('.qty input'), min = mode === 'salon' ? p.min : 1;
+  if (e.target.dataset.d) { inp.value = Math.max(min, (+inp.value || min) + (+e.target.dataset.d) * (mode === 'salon' ? p.min : 1)); return; }
+  if (e.target.classList.contains('add')) {
+    var q = Math.max(min, parseInt(inp.value, 10) || min), sel = card.querySelector('select'), opt = sel ? sel.value : '';
+    var ex = cart.filter(function (c) { return c.id === p.id && c.opt === opt; })[0];
+    if (ex) ex.qty += q; else cart.push({ id: p.id, opt: opt, qty: q });
+    save(); renderCart(); toast('已加入：' + p.name + (opt ? '（' + opt + '）' : '') + ' × ' + q);
+  }
+};
+function line(c) { var p = PRODUCTS.filter(function (x) { return x.id === c.id; })[0]; return { p: p, price: mode === 'salon' ? p.whole : p.price }; }
+function totals() { var sub = cart.reduce(function (s, c) { return s + line(c).price * c.qty; }, 0); var ship = sub === 0 || sub >= 1500 ? 0 : 100; return { sub: sub, ship: ship, tot: sub + ship }; }
+function save() { localStorage.setItem('demo-hairlab-cart', JSON.stringify(cart)); }
+function renderCart() {
+  $('cnt').textContent = cart.reduce(function (s, c) { return s + c.qty; }, 0);
+  $('list').innerHTML = cart.length ? cart.map(function (c, i) { var l = line(c); return '<div class="ci"><img src="' + productSVG(l.p) + '" alt=""><div>' + l.p.name + '<br><small>' + (c.opt ? c.opt + '・' : '') + money(l.price) + ' × ' + c.qty + '</small></div><div style="text-align:right"><b>' + money(l.price * c.qty) + '</b><br><button class="rm" data-i="' + i + '">移除</button></div></div>'; }).join('') : '<p style="color:var(--muted);text-align:center;margin-top:40px">購物車是空的</p>';
+  var t = totals(); $('sub').textContent = money(t.sub); $('shipfee').textContent = t.ship ? money(t.ship) : '免運'; $('tot').textContent = money(t.tot); $('goCheck').disabled = !cart.length;
+}
+$('list').onclick = function (e) { if (e.target.dataset.i != null) { cart.splice(+e.target.dataset.i, 1); save(); renderCart(); } };
+function openCart() { $('drawer').classList.add('open'); $('shade').classList.add('open'); }
+function closeAll() { ['drawer', 'shade', 'checkout', 'done'].forEach(function (id) { $(id).classList.remove('open'); }); }
+function openCheckout() { $('drawer').classList.remove('open'); $('shade').classList.remove('open'); $('payTot').textContent = money(totals().tot); $('checkout').classList.add('open'); }
+function placeOrder() {
+  var name = $('fName').value.trim(), phone = $('fPhone').value.trim();
+  if (!name || !phone) { toast('請填姓名和手機'); return; }
+  var orders = loadOrders(), no = newOrderNo(), t = totals();
+  orders.unshift({ no: no, time: Date.now(), buyer: name, type: mode, phone: phone, ship: document.querySelector('input[name=ship]:checked').value, pay: document.querySelector('input[name=pay]:checked').value,
+    items: cart.map(function (c) { var l = line(c); return { id: c.id, name: l.p.name, opt: c.opt, qty: c.qty, price: l.price }; }), total: t.tot, status: '待付款', note: $('fNote').value.trim() });
+  saveOrders(orders);
+  cart.forEach(function (c) { stock[c.id] = Math.max(0, stock[c.id] - c.qty); }); saveStock(stock);
+  cart = []; save(); renderCart(); render();
+  $('checkout').classList.remove('open'); $('doneNo').textContent = no; $('done').classList.add('open');
+}
+var tt; function toast(m) { var el = $('toast'); el.textContent = m; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove('show'); }, 2200); }
+render(); renderCart();
+</script>
+</body>
+</html>

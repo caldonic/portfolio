@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小工廠工單與報工看板（示範）｜工單進度、站別產量、延遲提醒</title>
+<meta name="description" content="示範作品：小型加工廠的工單進度與現場報工看板。現場用手機報工，辦公室即時看到每張工單到哪一站、會不會趕不上交期。附 Blazor Server 版原始碼。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="demo-bar">示範作品：工廠、工單、品名、人名和數量都是虛構的，資料只存在你的瀏覽器。<a id="backlink" href="../../">← 回作品集</a></div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2b5d8a"/><path d="M8 30V18l7 4v-4l7 4v-4l7 4V10h4v20z" fill="#fff"/></svg>
+      <div><b>虹橋精密</b><span>工單與報工看板</span></div>
+    </div>
+    <div class="clock" id="clock"></div>
+  </div>
+  <nav class="wrap tabs" role="tablist" aria-label="功能">
+    <button class="tab on" id="t-orders" data-tab="orders" role="tab" aria-selected="true" aria-controls="tab-orders">工單進度</button>
+    <button class="tab" id="t-stations" data-tab="stations" role="tab" aria-selected="false" aria-controls="tab-stations" tabindex="-1">站別產量</button>
+    <button class="tab" id="t-report" data-tab="report" role="tab" aria-selected="false" aria-controls="tab-report" tabindex="-1">現場報工</button>
+    <button class="tab" id="t-how" data-tab="how" role="tab" aria-selected="false" aria-controls="tab-how" tabindex="-1">怎麼運作</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<section id="tab-orders" class="pane on" role="tabpanel" aria-labelledby="t-orders">
+  <div class="intro">
+    <h1>每張工單做到哪一站、趕不趕得上交期，一眼看完</h1>
+    <p>現場報工後，進度馬上更新。系統依開工日和交期算出「現在應該做到幾成」，落後太多的標成注意或延遲，並照目前的速度推算完成日。</p>
+  </div>
+  <div class="alerts" id="alerts"></div>
+  <div class="toolbar">
+    <div class="seg" id="ofilter" role="group" aria-label="篩選">
+      <button type="button" data-f="all" aria-pressed="true">全部</button>
+      <button type="button" data-f="late" aria-pressed="false">延遲</button>
+      <button type="button" data-f="watch" aria-pressed="false">注意</button>
+      <button type="button" data-f="ok" aria-pressed="false">正常</button>
+      <button type="button" data-f="done" aria-pressed="false">完工</button>
+    </div>
+    <button class="btn sm ghost" type="button" id="reset">重設示範資料</button>
+  </div>
+  <div class="orders" id="orders"></div>
+</section>
+
+<section id="tab-stations" class="pane" role="tabpanel" aria-labelledby="t-stations">
+  <div class="intro">
+    <h1>今天各站做了多少</h1>
+    <p>每一站的今日產量跟每日目標比，哪一站卡住了就知道要調人。數字來自現場報工，不用再等下班手寫日報。</p>
+  </div>
+  <div class="card">
+    <div class="card-h"><h2>今日產量／每日目標</h2><span class="muted" id="st-date"></span></div>
+    <div class="bars" id="bars"></div>
+    <p class="muted small">直線是每日目標。產量低於目標八成的站別會標示出來。</p>
+  </div>
+  <div class="card">
+    <div class="card-h"><h2>今天的報工紀錄</h2><span class="muted" id="rep-count"></span></div>
+    <div class="table-scroll">
+      <table class="grid-t" id="replog">
+        <thead><tr><th scope="col">時間</th><th scope="col">工單</th><th scope="col">品名</th><th scope="col">站別</th><th scope="col" class="num">數量</th><th scope="col">人員</th></tr></thead>
+        <tbody id="replog-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="tab-report" class="pane" role="tabpanel" aria-labelledby="t-report">
+  <div class="report-wrap">
+    <div class="intro">
+      <h1>現場用手機報工</h1>
+      <p>選工單、站別會自動帶到下一個該做的站，填數量按送出。不能報超過上一站做好的數量，打錯也會擋下來。</p>
+    </div>
+    <form class="card" id="rform" novalidate>
+      <label class="fld"><span class="lbl">工單</span><select id="r-order"></select></label>
+      <div class="order-peek" id="peek"></div>
+      <fieldset class="fld"><legend class="lbl">站別</legend><div class="seg wrap-seg" id="r-station"></div></fieldset>
+      <div class="fld"><label class="lbl" for="r-qty">完成數量</label>
+        <span class="qty"><button type="button" class="step" data-d="-10" aria-label="減 10" aria-controls="r-qty">−10</button><input type="number" id="r-qty" min="1" step="1" inputmode="numeric" aria-describedby="r-hint r-err"><button type="button" class="step" data-d="10" aria-label="加 10" aria-controls="r-qty">+10</button></span>
+        <small class="help" id="r-hint"></small>
+        <em class="err" id="r-err" role="alert"></em>
+      </div>
+      <label class="fld"><span class="lbl">報工人員</span><select id="r-who"></select></label>
+      <button class="btn wide" type="submit">送出報工</button>
+      <p class="ok-msg" id="r-ok" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
+<section id="tab-how" class="pane" role="tabpanel" aria-labelledby="t-how">
+  <div class="intro">
+    <h1>怎麼運作</h1>
+    <p>這個頁面是用 JavaScript 做的示範；正式版用 Blazor Server 寫，原始碼在 repo 的 <code>src/</code>，同一套計算規則兩邊用同樣的測試案例對答案。</p>
+  </div>
+  <ol class="flow">
+    <li><b>工單資料</b><span>正式導入時從 ERP 匯入或手動建立：品名、數量、開工日、交期、要經過哪些站。</span></li>
+    <li><b>現場報工</b><span>各站用手機或平板報完成數量，不能超過上一站的數量。</span></li>
+    <li><b>自動算進度</b><span>依交期算應有進度，落後的標注意或延遲，推算完成日。</span></li>
+    <li><b>看板與提醒</b><span>辦公室大螢幕顯示看板；延遲的工單可以再加上每天早上寄信或發 LINE 提醒（示範版沒有做）。</span></li>
+  </ol>
+  <div class="how-grid">
+    <div class="card"><h2>判斷規則</h2><ul class="plain">
+      <li>應有進度＝（今天 − 開工日）÷（交期 − 開工日）。</li>
+      <li>實際進度＝各站完成數量加總 ÷（工單數量 × 站數）。</li>
+      <li>落後 10% 以內是正常，10%～25% 是注意，超過 25% 或已過交期是延遲。</li>
+      <li>進度正常但照目前速度會晚於交期，也標成注意。</li></ul></div>
+    <div class="card"><h2>正式版技術</h2><ul class="plain">
+      <li>Blazor Server（.NET 8），報工畫面即時更新到看板。</li>
+      <li>範例碼先用記憶體裡的資料；正式版接 SQL Server（Dapper），也可以唯讀接既有 ERP 的工單資料。</li>
+      <li>xUnit 測試計算規則；GitHub Actions 每次推送自動建置和測試。</li></ul></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">示範作品｜設計與製作：Joseph</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/core.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
