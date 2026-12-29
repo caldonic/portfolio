@@ -160,7 +160,8 @@ pre.code .s{color:#f3c48b}
 .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch;margin:6px 0 4px}
 .flow .box{background:var(--accent-soft);border-radius:12px;padding:12px;font-size:14px;text-align:center;display:flex;flex-direction:column;justify-content:center}
 .flow .box b{display:block;font-size:15px;color:var(--accent)}
-.flow .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center}
+.flow .arr{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center}
+.flow .arr::after{content:"→";font-size:22px;line-height:1;color:var(--accent)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .steps>div{border-top:3px solid var(--accent);padding-top:10px}
 .steps h3{margin:0 0 4px;font-size:16px}
@@ -181,7 +182,8 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 36px}
   .grid2{grid-template-columns:1fr}
   .flow{grid-template-columns:1fr}
   .flow .arr{padding:2px 0}
-  .flow .arr::before{content:"↓ "}
+  .flow .arr{flex-direction:row;gap:6px}
+  .flow .arr::after{content:"↓"}
   .steps{grid-template-columns:1fr}
 }
 @media (max-width:560px){
