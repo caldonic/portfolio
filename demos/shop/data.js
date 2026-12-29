@@ -20,8 +20,8 @@ function productSVG(p) {
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f5f1ec"/><ellipse cx="100" cy="180" rx="56" ry="7" fill="#000" opacity=".08"/>' + s + '</svg>');
 }
 
-var STORE_KEY = 'muguang-orders-v2';
-var STOCK_KEY = 'muguang-stock-v2';
+var STORE_KEY = 'muguang-orders-v3';
+var STOCK_KEY = 'muguang-stock-v3';
 var STATUS = ['新訂單', '備貨中', '已出貨', '已完成'];
 function payOf(ship, type) { return type === 'salon' ? '月結' : (ship === '宅配' ? '貨到付款' : '取貨付款'); }
 function money(n) { return 'NT$' + Math.round(n).toLocaleString('en-US'); }
