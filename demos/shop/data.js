@@ -37,7 +37,8 @@ function loadStock() {
   return m;
 }
 function saveStock(m) { localStorage.setItem(STOCK_KEY, JSON.stringify(m)); }
-function newOrderNo() { var d = new Date(); return 'HL' + d.getFullYear().toString().slice(2) + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-' + Math.floor(1000 + Math.random() * 9000); }
+function twDate(t) { return new Date((t === undefined ? Date.now() : +t) + 8 * 3600e3); }
+function newOrderNo() { var d = twDate(); return 'HL' + d.getUTCFullYear().toString().slice(2) + ('0' + (d.getUTCMonth() + 1)).slice(-2) + ('0' + d.getUTCDate()).slice(-2) + '-' + Math.floor(1000 + Math.random() * 9000); }
 
 function seedOrders() {
   var buyers = [
@@ -53,9 +54,9 @@ function seedOrders() {
       items.push({ id: p.id, name: p.name, opt: p.opts.length ? p.opts[(i + k) % p.opts.length] : '', qty: salon ? p.min * (1 + (i + k) % 3) : 1 + (k % 2), price: salon ? p.whole : p.price });
     }
     var total = items.reduce(function (s, x) { return s + x.qty * x.price; }, 0);
-    var tm = now - (gaps[11] - gaps[i] + 2) * 3600e3 - (i * 17 % 60) * 60e3, dd = new Date(tm), ship = b[1] === 'salon' ? '宅配' : ships[(i >> 1) % 2];
+    var tm = now - (gaps[11] - gaps[i] + 2) * 3600e3 - (i * 17 % 60) * 60e3, dd = twDate(tm), ship = b[1] === 'salon' ? '宅配' : ships[(i >> 1) % 2];
     var notes = { 0: '發票請開三聯式', 1: '請放大樓管理室', 4: '週一公休，請避開', 9: '色號 7/1 如果缺貨可以換 8/12' };
-    out.push({ no: 'HL' + String(dd.getFullYear()).slice(2) + ('0' + (dd.getMonth() + 1)).slice(-2) + ('0' + dd.getDate()).slice(-2) + '-' + (3101 + i * 37 + (i * 7919) % 23), time: tm, buyer: b[0], type: b[1], phone: b[2], ship: ship, pay: payOf(ship, b[1]), items: items, total: total + (total >= 1500 ? 0 : 100), status: STATUS[i < 3 ? 3 : (i < 7 ? 2 : (i < 10 ? 1 : 0))], note: notes[i] || '' });
+    out.push({ no: 'HL' + String(dd.getUTCFullYear()).slice(2) + ('0' + (dd.getUTCMonth() + 1)).slice(-2) + ('0' + dd.getUTCDate()).slice(-2) + '-' + (3101 + i * 37 + (i * 7919) % 23), time: tm, buyer: b[0], type: b[1], phone: b[2], ship: ship, pay: payOf(ship, b[1]), items: items, total: total + (total >= 1500 ? 0 : 100), status: STATUS[i < 3 ? 3 : (i < 7 ? 2 : (i < 10 ? 1 : 0))], note: notes[i] || '' });
   });
   return out.reverse();
 }

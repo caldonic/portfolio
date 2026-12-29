@@ -68,13 +68,13 @@ th.n,td.n{text-align:right;white-space:nowrap}
   </div>
 </div>
 <div class="toast" id="toast"></div>
-<script src="data.js"></script>
+<script src="data.js?v=1229t"></script>
 <script>
 var $ = function (id) { return document.getElementById(id); }, orders, stock, open = {};
 function enter() { sessionStorage.setItem('muguang-admin', '1'); $('login').style.display = 'none'; $('app').style.display = 'block'; refresh(); }
 function logout() { sessionStorage.removeItem('muguang-admin'); $('app').style.display = 'none'; $('login').style.display = 'flex'; $('lp').value = ''; }
 if (sessionStorage.getItem('muguang-admin')) enter();
-function fmt(t) { var d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+function fmt(t) { var d = twDate(t); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + ' ' + ('0' + d.getUTCHours()).slice(-2) + ':' + ('0' + d.getUTCMinutes()).slice(-2); }
 function refresh() { orders = loadOrders(); stock = loadStock(); kpis(); renderOrders(); renderRestock(); renderStock(); }
 function kpis() {
   var since = Date.now() - 30 * 864e5, recent = orders.filter(function (o) { return o.time > since; });
@@ -120,7 +120,7 @@ $('stb').onchange = function (e) { var id = e.target.dataset.id; if (!id) return
 $('tabs').onclick = function (e) { var t = e.target.dataset.t; if (!t) return; [].forEach.call(this.children, function (b) { b.classList.toggle('on', b === e.target); }); ['orders', 'restock', 'stock'].forEach(function (k) { $('p-' + k).style.display = k === t ? 'block' : 'none'; }); };
 function exportCSV() {
   var rows = [['訂單編號', '時間', '客人', '類型', '電話', '配送', '付款', '品項', '金額', '狀態']];
-  orders.forEach(function (o) { rows.push([o.no, new Date(o.time).toLocaleString('zh-TW'), o.buyer, o.type === 'salon' ? '髮廊' : '一般', o.phone, o.ship, o.pay, o.items.map(function (i) { return i.name + (i.opt ? '(' + i.opt + ')' : '') + 'x' + i.qty; }).join('；'), o.total, o.status]); });
+  orders.forEach(function (o) { rows.push([o.no, new Date(o.time).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false }), o.buyer, o.type === 'salon' ? '髮廊' : '一般', o.phone, o.ship, o.pay, o.items.map(function (i) { return i.name + (i.opt ? '(' + i.opt + ')' : '') + 'x' + i.qty; }).join('；'), o.total, o.status]); });
   var csv = '\ufeff' + rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
   var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = '訂單匯出.csv'; a.click();
 }
