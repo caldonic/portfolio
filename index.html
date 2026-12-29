@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joseph｜網站與自動化工具接案作品集</title>
-<meta name="description" content="Joseph 的接案作品集：形象網站（含中日雙語企業站）、一頁式購物網站與後台、ERP 外銷報價自動化、Excel 自動化、接單派工與 LINE 通知、價格爬蟲、Blazor 工單看板。">
+<meta name="description" content="Joseph 的接案作品集：形象網站（含中日雙語企業站）、一頁式購物網站與後台、ERP 外銷報價自動化、ERP 經營報表與中文問資料、Excel 自動化、接單派工與 LINE 通知、價格爬蟲、Blazor 工單看板。">
 <meta property="og:title" content="Joseph｜網站與自動化工具接案作品集">
 <meta property="og:description" content="形象網站、一頁式購物網站與後台、Excel 自動化工具，手機電腦都好用。">
 <meta property="og:image" content="assets/img/og.jpg">
@@ -60,7 +60,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0}
 <header class="hero"><div class="wrap">
   <span class="tag">個人接案・全端工程師</span>
   <h1>幫小店、工作室和工廠，<br>做<em>真的用得上</em>的網站和工具。</h1>
-  <p>我是 Joseph，平常的工作是開發製造業的內部系統和 ERP 資料串接。接案主要做形象網站（含中日雙語）、購物網站加後台、ERP 報價與單據自動化、接單派工和每日 LINE 總結、同業價格爬蟲，以及工廠的工單看板。下面八件作品都可以直接點開來操作。</p>
+  <p>我是 Joseph，平常的工作是開發製造業的內部系統和 ERP 資料串接。接案主要做形象網站（含中日雙語）、購物網站加後台、ERP 報價與單據自動化、ERP 經營報表、接單派工和每日 LINE 總結、同業價格爬蟲，以及工廠的工單看板。下面九件作品都可以直接點開來操作。</p>
   <a class="btn" href="#works">看作品</a><a class="btn l" href="#contact">怎麼聯絡我</a>
   <div class="facts"><div><b>.NET・Python・JavaScript</b>前後端都自己做</div><div><b>手機優先</b>每件作品手機和電腦都能用</div><div><b>交件附教學</b>交件後你自己會改內容</div></div>
 </div></header>
@@ -72,7 +72,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0}
     <div class="svc"><div class="ic">◎</div><h3>形象網站・作品集</h3><p>企業、工作室、攝影師的介紹網站，可做中日／中英雙語，分類作品、方案價格、聯絡表單。</p></div>
     <div class="svc"><div class="ic">▤</div><h3>購物網站＋後台</h3><p>一頁式商品頁、購物車、金流串接，後台看訂單、叫貨量和庫存。</p></div>
     <div class="svc"><div class="ic">⇄</div><h3>Excel 自動化工具</h3><p>報價單、對帳表、出貨單一鍵產生，省掉每天複製貼上的時間。</p></div>
-    <div class="svc"><div class="ic">⚙</div><h3>系統串接與流程自動化</h3><p>表單、資料庫、ERP 之間的資料自動同步，接單派工看板，每天自動發 Email 或 LINE 總結。</p></div>
+    <div class="svc"><div class="ic">⚙</div><h3>系統串接與流程自動化</h3><p>表單、資料庫、ERP 之間的資料自動同步，ERP 報表，接單派工看板，每天自動發 Email 或 LINE 總結。</p></div>
   </div>
 </div></section>
 
@@ -88,6 +88,17 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0}
       <dt>做法</dt><dd>選客戶、輸入料號和數量，系統用唯讀帳號查 ERP，自動算箱數材積、運費、保險和匯率，一鍵產出英文 Quotation、報價核准單、備料單和出貨準備單；毛利太低會自動要求主管核准。</dd></dl>
       <div class="chips"><span>唯讀接 SQL Server ERP</span><span>DHL／海運運費試算</span><span>FOB・CFR・CIF・DAP</span><span>多幣別匯率</span><span>英文報價單 PDF</span><span>Python 後端範例</span></div>
       <a class="btn" href="demos/export-quote/index.html" target="_blank" rel="noopener">打開報價系統</a>
+    </div>
+  </div>
+
+  <div class="work">
+    <div class="shots"><img class="d" src="assets/img/erp-report-desktop.jpg" alt="ERP 經營報表助手的總覽畫面" loading="lazy"><img class="m" src="assets/img/erp-report-mobile.jpg" alt="ERP 經營報表助手的手機畫面" loading="lazy"></div>
+    <div>
+      <div class="kind">ERP 報表・資料分析</div><h3>ERP 經營報表與中文問資料</h3>
+      <dl><dt>需求</dt><dd>小工廠的 ERP 資料都在，但想看客戶毛利、逾期多久的帳款、倉庫壓了多少，還是要請會計每月匯出 Excel 拼報表，月中想看就沒有。</dd>
+      <dt>做法</dt><dd>用唯讀帳號直接讀 ERP（SQL Server），打開就是庫存週轉、逾期應收帳齡、客戶毛利排名和出貨報表，可選期間、匯出 Excel；每張報表附上背後的 SQL。另外可以打中文問「上個月哪個客戶毛利最低」，示範版用預先準備的問題示意，沒有接 AI。</dd></dl>
+      <div class="chips"><span>唯讀接 SQL Server ERP</span><span>庫存週轉・呆滯</span><span>應收帳齡</span><span>客戶毛利排名</span><span>匯出 Excel</span><span>用中文問資料（示意）</span></div>
+      <a class="btn" href="demos/erp-report-assistant/index.html" target="_blank" rel="noopener">打開報表</a><a class="btn l" href="demos/erp-report-assistant/index.html#ask" target="_blank" rel="noopener">試試用中文問</a>
     </div>
   </div>
 
