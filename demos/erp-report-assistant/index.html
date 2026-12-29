@@ -3,20 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ERP 經營報表與中文問資料（示範）｜老闆看得懂的庫存、應收、毛利報表</title>
-<meta name="description" content="示範作品：把小工廠 ERP（SQL Server）裡的客戶、訂單、出貨、庫存、應收帳款，變成老闆看得懂的庫存週轉、逾期應收、客戶毛利排名和出貨報表，可匯出 Excel，還能用中文問資料。">
-<link rel="stylesheet" href="styles.css?v=1229c">
+<title>經營報表｜晟禾精密五金</title>
+<link rel="stylesheet" href="styles.css?v=1229d">
 </head>
 <body>
-<div class="demo-bar">示範作品：公司、客戶、品項和金額都是虛構的，資料只在你的瀏覽器裡計算。<a href="../../">← 回作品集</a></div>
-
 <header class="top">
   <div class="wrap top-in">
     <div class="brand">
       <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="9" fill="#1f6a5c"/><rect x="10" y="22" width="5" height="9" rx="1.5" fill="#fff"/><rect x="17.5" y="15" width="5" height="16" rx="1.5" fill="#fff"/><rect x="25" y="9" width="5" height="22" rx="1.5" fill="#cfe7df"/></svg>
-      <div><b>晟禾精密五金</b><span>經營報表助手</span></div>
+      <div><b>晟禾精密五金</b><span>經營報表</span></div>
     </div>
-    <div class="status"><span class="dot"></span>ERP 模擬連線・唯讀・資料到 <span id="asof-top"></span></div>
+    <div class="status"><span class="dot"></span>資料更新至 <span id="asof-top"></span></div>
   </div>
   <nav class="wrap tabs" role="tablist" aria-label="報表">
     <button class="tab on" data-tab="overview" role="tab" aria-selected="true">總覽</button>
@@ -24,8 +21,7 @@
     <button class="tab" data-tab="ar" role="tab" aria-selected="false">逾期應收</button>
     <button class="tab" data-tab="stock" role="tab" aria-selected="false">庫存週轉</button>
     <button class="tab" data-tab="ship" role="tab" aria-selected="false">出貨</button>
-    <button class="tab ask-tab" data-tab="ask" role="tab" aria-selected="false">用中文問資料</button>
-    <button class="tab" data-tab="how" role="tab" aria-selected="false">怎麼運作</button>
+    <button class="tab" data-tab="ask" role="tab" aria-selected="false">資料查詢</button>
   </nav>
 </header>
 
@@ -47,10 +43,6 @@
 
 <!-- ============ 總覽 ============ -->
 <section id="tab-overview" class="pane on" role="tabpanel">
-  <div class="intro">
-    <h1>ERP 裡的資料，變成老闆每天看得懂的報表</h1>
-    <p>不用再請會計匯出 Excel 自己整理。庫存週轉、逾期應收、客戶毛利排名、出貨，打開就是今天的數字，有疑問直接用中文問。</p>
-  </div>
   <div class="kpis" id="ov-kpis"></div>
   <div class="grid2">
     <div class="card">
@@ -71,10 +63,10 @@
     <div class="card-h"><h2>客戶毛利排名</h2><span class="sub" id="mg-sub"></span>
       <div class="card-tools"><button class="btn sm ghost" data-export="margin" data-fmt="xlsx" type="button">匯出 Excel</button><button class="btn sm ghost" data-export="margin" data-fmt="csv" type="button">匯出 CSV</button></div>
     </div>
-    <p class="hint">毛利 = 出貨的銷貨收入 − 銷貨成本（未稅）。紅色是比全公司平均毛利率低 5 個百分點以上的客戶。點表頭可以排序。</p>
+    <p class="hint">毛利＝銷貨收入－銷貨成本（未稅）。紅字：毛利率低於全公司平均 5 個百分點以上。點表頭排序。</p>
     <div id="mg-chart"></div>
     <div class="tbl-wrap more" id="mg-table"></div>
-    <details class="sql" data-sql="customer_margin"><summary>看這張報表的 SQL</summary></details>
+    <details class="sql" data-sql="customer_margin"><summary>檢視 SQL</summary></details>
   </div>
 </section>
 
@@ -85,11 +77,11 @@
     <div class="card-h"><h2>應收帳齡</h2><span class="sub" id="ar-sub"></span>
       <div class="card-tools"><button class="btn sm ghost" data-export="ar" data-fmt="xlsx" type="button">匯出 Excel</button><button class="btn sm ghost" data-export="ar" data-fmt="csv" type="button">匯出 CSV</button></div>
     </div>
-    <p class="hint">算到「結束」那一天為止還沒收齊的貨款（含稅），依超過到期日幾天分組。到期日 = 出貨當月月底 + 月結天數。</p>
+    <p class="hint">截至結束日未收款（含稅），依逾期天數分組。到期日＝出貨當月月底＋月結天數。</p>
     <div class="legend" id="ar-legend"></div>
     <div id="ar-chart"></div>
     <div class="tbl-wrap more" id="ar-table"></div>
-    <details class="sql" data-sql="ar_aging"><summary>看這張報表的 SQL</summary></details>
+    <details class="sql" data-sql="ar_aging"><summary>檢視 SQL</summary></details>
   </div>
   <div class="card">
     <div class="card-h"><h2>已逾期的帳款明細</h2><span class="sub" id="ar-inv-sub"></span>
@@ -106,7 +98,7 @@
     <div class="card-h"><h2>庫存週轉</h2><span class="sub" id="st-sub"></span>
       <div class="card-tools"><button class="btn sm ghost" data-export="stock" data-fmt="xlsx" type="button">匯出 Excel</button><button class="btn sm ghost" data-export="stock" data-fmt="csv" type="button">匯出 CSV</button></div>
     </div>
-    <p class="hint">週轉天數 = 平均庫存金額 ÷ 期間出貨成本 × 期間天數，意思是「照這段時間的出貨速度，手上的庫存要賣幾天」。超過 180 天標「呆滯」。</p>
+    <p class="hint">週轉天數＝平均庫存金額 ÷ 期間出貨成本 × 期間天數。超過 180 天列為呆滯。</p>
     <div class="seg" id="st-filter" style="margin-bottom:14px">
       <button type="button" data-f="all" class="on">全部</button>
       <button type="button" data-f="slow">呆滯</button>
@@ -114,7 +106,7 @@
     </div>
     <div id="st-chart"></div>
     <div class="tbl-wrap more" id="st-table"></div>
-    <details class="sql" data-sql="inventory_turnover"><summary>看這張報表的 SQL</summary></details>
+    <details class="sql" data-sql="inventory_turnover"><summary>檢視 SQL</summary></details>
   </div>
 </section>
 
@@ -130,77 +122,31 @@
       <div class="card-tools"><button class="btn sm ghost" data-export="ship" data-fmt="xlsx" type="button">匯出 Excel</button><button class="btn sm ghost" data-export="ship" data-fmt="csv" type="button">匯出 CSV</button></div>
     </div>
     <div class="tbl-wrap" id="sh-table"></div>
-    <details class="sql" data-sql="shipments"><summary>看這張報表的 SQL</summary></details>
+    <details class="sql" data-sql="shipments"><summary>檢視 SQL</summary></details>
   </div>
 </section>
 
-<!-- ============ 用中文問資料 ============ -->
+<!-- ============ 資料查詢 ============ -->
 <section id="tab-ask" class="pane" role="tabpanel">
-  <div class="intro">
-    <h1>用中文問資料</h1>
-    <p>像問會計一樣打字問，答案、圖表和背後的 SQL 一起給你。</p>
-  </div>
-  <div class="notice" role="note"><span aria-hidden="true">ⓘ</span><div><b>這是示範版，沒有接 AI。</b>只認得下面 12 個預先準備的問題，換個說法也可以（例如「誰付款最慢」）。答案是用示範資料即時算的。實際導入時，會在工廠內網用唯讀帳號接 AI，把你的問題轉成 SQL，問什麼都可以。</div></div>
   <form class="ask-box" id="ask-form" autocomplete="off">
-    <input id="ask-input" type="text" aria-label="你的問題" placeholder="例如：上個月哪個客戶毛利率最低？" enterkeyhint="send">
-    <button class="btn" type="submit">問</button>
+    <input id="ask-input" type="text" aria-label="查詢" placeholder="輸入問題，例：上個月哪個客戶毛利率最低？" enterkeyhint="search">
+    <button class="btn" type="submit">查詢</button>
   </form>
+  <div class="chips-h">常用問題</div>
   <div class="chips" id="ask-chips"></div>
   <div id="ask-out"></div>
 </section>
 
-<!-- ============ 怎麼運作 ============ -->
-<section id="tab-how" class="pane" role="tabpanel">
-  <div class="intro">
-    <h1>怎麼接到你們的 ERP</h1>
-    <p>報表直接讀 ERP 資料庫，不改 ERP、不重新輸入資料，也不用換系統。</p>
-  </div>
-  <div class="card">
-    <div class="card-h"><h2>資料怎麼走</h2></div>
-    <div class="flow">
-      <div class="box"><b>ERP 資料庫</b>SQL Server（鼎新、正航、SAP B1 或自己寫的都可以）</div>
-      <div class="arr">唯讀帳號<br>只能查詢</div>
-      <div class="box"><b>報表程式</b>放在工廠內網的電腦或伺服器</div>
-      <div class="arr">公司網路內</div>
-      <div class="box"><b>老闆的電腦、手機</b>打開網頁看報表、匯出 Excel</div>
-    </div>
-    <p class="hint" style="margin-top:14px">資料不離開工廠。報表程式用一個只能 SELECT 的帳號連 ERP（見 <code>sql/04_readonly_user.sql</code>），就算程式寫錯也改不到 ERP 的資料。</p>
-  </div>
-  <div class="card">
-    <div class="card-h"><h2>「用中文問資料」實際導入時</h2></div>
-    <ol class="checks">
-      <li>老闆打字問：「上個月哪個客戶毛利率最低？」</li>
-      <li>AI 看資料表說明，把問題轉成一支 SQL。</li>
-      <li>程式先檢查：只能是一支 SELECT、只能查開放的表、加上筆數和時間上限。</li>
-      <li>用唯讀帳號在內網執行，把結果整理成一句話、圖表和表格，SQL 也一起給你看，可以自己核對。</li>
-    </ol>
-    <p class="hint" style="margin-top:10px">送給 AI 的是資料表的欄位說明和你的問題；要不要連查詢結果都不送出，可以依公司規定選擇本機模型。</p>
-  </div>
-  <div class="card">
-    <div class="card-h"><h2>從「系統健檢」開始</h2></div>
-    <div class="steps">
-      <div><h3>1. 盤點</h3><p>用唯讀帳號看 ERP 有哪些表、資料品質如何，列出老闆最常問、最花人工整理的報表。固定價，做完給一份盤點報告。</p></div>
-      <div><h3>2. 先做三張報表</h3><p>通常是庫存週轉、逾期應收、客戶毛利。每個數字都跟會計現在的 Excel 對過，對得上才上線。</p></div>
-      <div><h3>3. 再加中文問答</h3><p>報表穩定後，再加用中文問資料，題目和權限一起設定好。</p></div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-h"><h2>示範用的資料表</h2><span class="sub">結構在 sql/01_schema.sql</span></div>
-    <div class="schema" id="how-schema"></div>
-    <p class="hint" style="margin:14px 0 0">建表、示範資料和全部報表 SQL 都在 <a href="https://github.com/caldonic/erp-report-assistant" target="_blank" rel="noopener" style="color:var(--accent)">GitHub 原始碼</a>，可以在自己的 SQL Server 跑一遍，數字會跟這個網頁一樣。</p>
-  </div>
-</section>
-
 </main>
 
-<footer>示範作品｜設計與製作：Joseph</footer>
+<footer>晟禾精密五金・經營報表 v1.4</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js?v=1229c"></script>
-<script src="js/reports.js?v=1229c"></script>
-<script src="js/queries.js?v=1229c"></script>
-<script src="js/questions.js?v=1229c"></script>
-<script src="js/xlsx.js?v=1229c"></script>
-<script src="js/app.js?v=1229c"></script>
+<script src="js/data.js?v=1229d"></script>
+<script src="js/reports.js?v=1229d"></script>
+<script src="js/queries.js?v=1229d"></script>
+<script src="js/questions.js?v=1229d"></script>
+<script src="js/xlsx.js?v=1229d"></script>
+<script src="js/app.js?v=1229d"></script>
 </body>
 </html>

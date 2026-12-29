@@ -1,4 +1,4 @@
-/* 中日雙語企業網站：語言切換、清單繪製、產品篩選、示意表單。不彈出視窗、不送資料。 */
+/* 中日雙語企業網站：語言切換、清單繪製、產品篩選、聯絡表單。不使用彈出視窗。 */
 (function () {
   "use strict";
   var C = window.SITE_CONTENT;
@@ -152,7 +152,7 @@
     if (announce) toast(t("toastLang"));
   }
 
-  // ---- 表單驗證（示意，不送出） ----
+  // ---- 表單驗證 ----
   function setErr(field, key) {
     var wrap = field.closest(".fld"); var em = wrap && $(".err", wrap);
     if (!em) return;
@@ -228,14 +228,7 @@
     $("#again").addEventListener("click", function () { var f = $("#form"); f.reset(); renderForm(); f.hidden = false; $("#done").hidden = true; f.elements.name.focus(); });
   }
 
-  // 只在獨立 repo 以外（作品集首頁底下）把「回作品集」改成相對路徑
-  function fixBackLink() {
-    var a = $("#backlink"); if (!a) return;
-    if (/\/demos\/corporate\//.test(location.pathname)) a.setAttribute("href", "../../");
-  }
-
   lang = pickLang();
-  fixBackLink();
   renderAll();
   bind();
 

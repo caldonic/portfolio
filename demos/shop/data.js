@@ -1,13 +1,13 @@
-/* 示範資料：商品、訂單都只存在這台瀏覽器的 localStorage，不會送到任何伺服器 */
+/* 商品資料與訂單、庫存的讀寫（目前存在瀏覽器 localStorage） */
 var PRODUCTS = [
   { id: 'P01', name: '植萃染膏 100g', cat: '染髮', price: 380, whole: 240, min: 6, color: '#7a4b3a', shape: 'tube', opts: ['5/0 自然棕', '6/43 銅金', '7/1 霧灰', '8/12 奶茶米'], stock: 86, safe: 40 },
   { id: 'P02', name: '雙氧乳 6% 1000ml', cat: '染髮', price: 290, whole: 180, min: 4, color: '#d9d4c7', shape: 'bottle', opts: ['6%', '9%'], stock: 22, safe: 30 },
-  { id: 'P03', name: '深層修護護髮素 500ml', cat: '護髮', price: 520, whole: 330, min: 6, color: '#c9a7d8', shape: 'pump', opts: [], stock: 64, safe: 24 },
+  { id: 'P03', name: '深層修護護髮素 500ml', cat: '護髮', price: 580, whole: 365, min: 6, color: '#c9a7d8', shape: 'pump', opts: [], stock: 64, safe: 24 },
   { id: 'P04', name: '燙後鎖色髮膜 250g', cat: '護髮', price: 460, whole: 290, min: 6, color: '#f0c9a8', shape: 'jar', opts: [], stock: 41, safe: 20 },
-  { id: 'P05', name: '溫和燙髮劑 1劑+2劑', cat: '燙髮', price: 650, whole: 420, min: 3, color: '#8fb8c9', shape: 'bottle', opts: ['健康髮', '受損髮'], stock: 18, safe: 20 },
-  { id: 'P06', name: '胺基酸洗髮精 500ml', cat: '洗髮', price: 420, whole: 260, min: 6, color: '#9cc9a5', shape: 'pump', opts: [], stock: 120, safe: 36 },
+  { id: 'P05', name: '溫和燙髮劑 1劑+2劑 各500ml', cat: '燙髮', price: 690, whole: 435, min: 3, color: '#8fb8c9', shape: 'bottle', opts: ['健康髮', '受損髮'], stock: 18, safe: 20 },
+  { id: 'P06', name: '胺基酸洗髮精 500ml', cat: '洗髮', price: 450, whole: 275, min: 6, color: '#9cc9a5', shape: 'pump', opts: [], stock: 120, safe: 36 },
   { id: 'P07', name: '輕盈護髮油 100ml', cat: '造型', price: 560, whole: 360, min: 6, color: '#e2b65a', shape: 'dropper', opts: [], stock: 55, safe: 20 },
-  { id: 'P08', name: '染前隔離精華 200ml', cat: '染髮', price: 340, whole: 210, min: 6, color: '#b5c7e8', shape: 'bottle', opts: [], stock: 9, safe: 15 }
+  { id: 'P08', name: '染前頭皮隔離液 200ml', cat: '染髮', price: 350, whole: 215, min: 6, color: '#b5c7e8', shape: 'bottle', opts: [], stock: 9, safe: 15 }
 ];
 
 function productSVG(p) {
@@ -20,8 +20,10 @@ function productSVG(p) {
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f5f1ec"/><ellipse cx="100" cy="180" rx="56" ry="7" fill="#000" opacity=".08"/>' + s + '</svg>');
 }
 
-var STORE_KEY = 'demo-hairlab-orders-v1';
-var STOCK_KEY = 'demo-hairlab-stock-v1';
+var STORE_KEY = 'muguang-orders-v2';
+var STOCK_KEY = 'muguang-stock-v2';
+var STATUS = ['新訂單', '備貨中', '已出貨', '已完成'];
+function payOf(ship, type) { return type === 'salon' ? '月結' : (ship === '宅配' ? '貨到付款' : '取貨付款'); }
 function money(n) { return 'NT$' + Math.round(n).toLocaleString('en-US'); }
 function loadOrders() {
   var raw = localStorage.getItem(STORE_KEY);
@@ -39,10 +41,10 @@ function newOrderNo() { var d = new Date(); return 'HL' + d.getFullYear().toStri
 
 function seedOrders() {
   var buyers = [
-    ['日光髮藝（示範）', 'salon'], ['陳小姐', 'retail'], ['小巷剪髮室（示範）', 'salon'], ['林先生', 'retail'], ['北角沙龍（示範）', 'salon'],
-    ['黃小姐', 'retail'], ['木子髮型（示範）', 'salon'], ['張小姐', 'retail'], ['日光髮藝（示範）', 'salon'], ['周先生', 'retail'], ['小巷剪髮室（示範）', 'salon'], ['吳小姐', 'retail']
+    ['阿萍髮型（板橋）', 'salon', '0932-***-418'], ['陳怡君', 'retail', '0915-***-206'], ['佩佩剪髮室（中和）', 'salon', '0921-***-753'], ['林家豪', 'retail', '0978-***-031'], ['小彥美髮（三重）', 'salon', '0936-***-582'],
+    ['黃詩涵', 'retail', '0952-***-694'], ['禾子髮廊（永和）', 'salon', '0910-***-347'], ['張雅婷', 'retail', '0988-***-125'], ['阿萍髮型（板橋）', 'salon', '0932-***-418'], ['周冠宇', 'retail', '0963-***-870'], ['佩佩剪髮室（中和）', 'salon', '0921-***-753'], ['吳佩珊', 'retail', '0919-***-462']
   ];
-  var status = ['待付款', '已付款', '已出貨', '已完成'], pays = ['信用卡', 'ATM 轉帳', '貨到付款'], ships = ['宅配', '7-11 取貨'];
+  var ships = ['宅配', '7-11 取貨'], gaps = [0, 9, 23, 31, 52, 60, 77, 95, 118, 126, 149, 171];
   var out = [], now = Date.now();
   buyers.forEach(function (b, i) {
     var items = [], n = 1 + (i % 3);
@@ -51,8 +53,9 @@ function seedOrders() {
       items.push({ id: p.id, name: p.name, opt: p.opts.length ? p.opts[(i + k) % p.opts.length] : '', qty: salon ? p.min * (1 + (i + k) % 3) : 1 + (k % 2), price: salon ? p.whole : p.price });
     }
     var total = items.reduce(function (s, x) { return s + x.qty * x.price; }, 0);
-    var tm = now - (12 - i) * 13 * 3600e3, dd = new Date(tm);
-    out.push({ no: 'HL' + String(dd.getFullYear()).slice(2) + ('0' + (dd.getMonth() + 1)).slice(-2) + ('0' + dd.getDate()).slice(-2) + '-' + (3101 + i * 37), time: tm, buyer: b[0], type: b[1], phone: '09xx-xxx-' + (100 + i * 7), ship: ships[i % 2], pay: pays[i % 3], items: items, total: total + (total >= 1500 ? 0 : 100), status: status[i < 3 ? 3 : (i < 7 ? 2 : (i < 10 ? 1 : 0))], note: '' });
+    var tm = now - (gaps[11] - gaps[i] + 2) * 3600e3 - (i * 17 % 60) * 60e3, dd = new Date(tm), ship = b[1] === 'salon' ? '宅配' : ships[(i >> 1) % 2];
+    var notes = { 0: '發票請開三聯式', 1: '請放大樓管理室', 4: '週一公休，請避開', 9: '色號 7/1 如果缺貨可以換 8/12' };
+    out.push({ no: 'HL' + String(dd.getFullYear()).slice(2) + ('0' + (dd.getMonth() + 1)).slice(-2) + ('0' + dd.getDate()).slice(-2) + '-' + (3101 + i * 37 + (i * 7919) % 23), time: tm, buyer: b[0], type: b[1], phone: b[2], ship: ship, pay: payOf(ship, b[1]), items: items, total: total + (total >= 1500 ? 0 : 100), status: STATUS[i < 3 ? 3 : (i < 7 ? 2 : (i < 10 ? 1 : 0))], note: notes[i] || '' });
   });
   return out.reverse();
 }

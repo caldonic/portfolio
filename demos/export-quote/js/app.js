@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var ERP = window.ERP, C = window.QuoteCalc;
-  var KEY = { draft: "tyq-draft-v1", records: "tyq-records-v1", seq: "tyq-seq-v1" };
+  var KEY = { draft: "tyq-draft-v2", records: "tyq-records-v2", seq: "tyq-seq-v2" };
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
@@ -21,7 +21,7 @@
     DAP: "DHL 送到客戶門口，運費我方先付含在報價；進口關稅由客戶負擔。"
   };
   var METHOD_EN = { sea: "Sea freight", dhl: "DHL Express" };
-  var REP_EN = { "王小明（示範）": "Wang Hsiao-ming", "陳怡君（示範）": "Chen Yi-chun" };
+  var REP_EN = { "王志豪": "Wang Chih-hao", "陳怡君": "Chen Yi-chun" };
 
   var state;
   function defaultState(cid) {
@@ -102,9 +102,9 @@
   function logLookup(it) {
     var rows = [["ItemNo", it.no], ["DescEN", it.en], ["DescZH", it.zh], ["HsCode", it.hs], ["UnitWeightG", it.g], ["PcsPerCarton", it.perCtn],
       ["CartonLxWxH", it.ctn.join(" x ") + " cm"], ["StdCostTWD", it.cost], ["ListPriceTWD", it.price], ["StockQty", it.stock], ["BinLoc", it.bin], ["LeadDays", it.lead], ["MOQ", it.moq]];
-    var sql = '<span class="c">-- 唯讀帳號 quote_reader，參數化查詢</span>\n<span class="k">SELECT</span> ItemNo, DescEN, DescZH, HsCode, UnitWeightG, PcsPerCarton,\n       CartonL, CartonW, CartonH, StdCostTWD, ListPriceTWD,\n       StockQty, BinLoc, LeadDays, MOQ\n<span class="k">FROM</span>   dbo.v_QuoteItem\n<span class="k">WHERE</span>  ItemNo = @ItemNo;   <span class="c">-- @ItemNo = </span><span class="s">\'' + esc(it.no) + '\'</span>';
+    var sql = '<span class="k">SELECT</span> ItemNo, DescEN, DescZH, HsCode, UnitWeightG, PcsPerCarton,\n       CartonL, CartonW, CartonH, StdCostTWD, ListPriceTWD,\n       StockQty, BinLoc, LeadDays, MOQ\n<span class="k">FROM</span>   dbo.v_QuoteItem\n<span class="k">WHERE</span>  ItemNo = @ItemNo;   <span class="c">-- @ItemNo = </span><span class="s">\'' + esc(it.no) + '\'</span>';
     var res = rows.map(function (r) { return ("  " + r[0] + "                ").slice(0, 16) + ": " + esc(r[1]); }).join("\n");
-    $("#erplog-body").innerHTML = '<pre class="code"><code>' + sql + '</code></pre><pre class="code"><code><span class="c">-- 回傳 1 筆（模擬 ' + (8 + (it.no.length % 9)) + ' ms）</span>\n' + res + "</code></pre>";
+    $("#erplog-body").innerHTML = '<pre class="code"><code>' + sql + '</code></pre><pre class="code"><code><span class="c">-- 1 筆，' + (8 + (it.no.length % 9)) + ' ms</span>\n' + res + "</code></pre>";
   }
 
   function refresh() {
@@ -210,17 +210,18 @@
     state.current = snap; save(KEY.draft, state);
     renderDocs(); renderRecords();
     showTab("quotation");
-    toast("已產生 " + snap.no + "：英文報價單和 3 張內部單據");
+    toast("已產生 " + snap.no);
   }
 
   function renderDocs() {
     var snap = state.current;
     if (!snap) {
-      ["quotation", "approval", "picking", "shipping"].forEach(function (k) { $("#paper-" + k).innerHTML = '<div class="empty">在「報價作業」按「產生報價單與內部單據」後，這裡會出現單據。</div>'; });
+      ["quotation", "approval", "picking", "shipping"].forEach(function (k) { $("#paper-" + k).innerHTML = '<div class="empty">尚未產生單據。</div>'; });
+      $("#q-note").textContent = "尚未產生報價單。";
       return;
     }
     var r = C.quote(ERP, snap.input);
-    $("#q-note").textContent = snap.no + "｜" + r.customer.name + "｜" + (r.approval === "none" ? "可以直接列印，或在列印視窗選「另存為 PDF」寄給客戶。" : (r.approval === "gm" ? "毛利偏低，要等總經理核准" : "毛利偏低，要等業務經理核准") + "後再寄給客戶（核准單在「內部單據」）。");
+    $("#q-note").textContent = snap.no + "｜" + r.customer.name + "｜" + (r.approval === "none" ? "可直接列印或另存 PDF 寄出。" : (r.approval === "gm" ? "毛利偏低，待總經理核准" : "毛利偏低，待業務經理核准") + "後再寄出（核准單在「內部單據」）。");
     $("#paper-quotation").innerHTML = quotationHTML(snap, r);
     $("#paper-approval").innerHTML = approvalHTML(snap, r);
     $("#paper-picking").innerHTML = pickingHTML(snap, r);
@@ -234,7 +235,8 @@
   }
   function head(title, sub, snap, zh) {
     var co = ERP.company;
-    var left = zh ? "<b>" + esc(co.nameZh) + "</b><div>內部文件，不對外</div>" : "<b>" + esc(co.nameEn) + "</b><div>" + esc(co.addressEn) + "<br>Tel " + esc(co.tel) + "｜" + esc(co.email) + "</div>";
+    var contact = [co.tel ? "Tel " + esc(co.tel) : "", co.email ? esc(co.email) : ""].filter(Boolean).join("｜");
+    var left = zh ? "<b>" + esc(co.nameZh) + "</b><div>內部文件，不對外</div>" : "<b>" + esc(co.nameEn) + "</b><div>" + esc(co.addressEn) + (contact ? "<br>" + contact : "") + "</div>";
     return '<div class="ph"><div class="co">' + left + '</div><div class="tt"><h2>' + title + "</h2><div>" + sub + "</div></div></div>";
   }
 
@@ -254,7 +256,7 @@
     var lead = r.leadDays <= 3 ? "Ready to ship within 5 working days after order confirmation" : "Within " + (r.leadDays + 5) + " days after order confirmation";
     var remarks = [
       "Prices are based on the quantities above; other quantities to be re-quoted.",
-      "Exchange-rate basis: 1 " + cur + " = TWD " + r.rate + " (demo rate). Prices may be revised if the rate moves by more than 3%.",
+      "Exchange-rate basis: 1 " + cur + " = TWD " + r.rate + ". Prices may be revised if the rate moves by more than 3%.",
       r.allocate && r.chargesCur > 0 ? "Unit prices include freight" + (r.charges.insurance ? " and insurance" : "") + " to " + esc(placeOf(r)) + "." : null,
       r.incoterm === "DAP" ? "Import duties and taxes at destination are for buyer's account." : null,
       r.incoterm === "EXW" ? "Goods to be collected at our factory; export clearance by buyer." : null,
@@ -269,7 +271,7 @@
       "<div><b>Origin</b>Made in Taiwan</div></div>" +
       '<div style="margin-top:14px"><b style="font-size:10.5px;letter-spacing:.06em;color:#667">REMARKS</b><ol style="margin:4px 0 0;padding-left:18px">' + remarks.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ol></div>" +
       '<div class="sign"><div>For ' + esc(ERP.company.nameEn) + "<br>Authorized Signature</div><div>Accepted by Buyer<br>Signature &amp; Date</div></div>" +
-      '<div class="foot">DEMO DOCUMENT — fictional company, customer, prices and freight rates. Prepared by ' + esc(REP_EN[snap.rep] || snap.rep.replace(/（示範）/, "")) + " with the Export Quotation System (demo).</div>";
+      '<div class="foot">Prepared by ' + esc(REP_EN[snap.rep] || snap.rep) + "</div>";
   }
 
   function approvalHTML(snap, r) {
@@ -282,13 +284,13 @@
     var stamp = r.approval === "none" ? '<span class="stamp ok">業務可直接發送</span>' : r.approval === "manager" ? '<span class="stamp">需業務經理核准（毛利低於 ' + ERP.approval.managerBelowPct + "%）</span>" : '<span class="stamp">需總經理核准（毛利低於 ' + ERP.approval.gmBelowPct + "%）</span>";
     return head("報價核准單", "單號 <b>" + esc(snap.no) + "</b><br>日期 " + snap.date + "<br>業務 " + esc(snap.rep), snap, true) +
       '<div class="meta"><div class="box"><h4>客戶</h4><b>' + esc(r.customer.name) + "</b><br>" + esc(r.customer.id) + "｜" + r.customer.tier + " 級客戶｜" + esc(r.customer.payment) + "</div>" +
-      '<div class="box"><h4>條件</h4>' + r.incoterm + " " + esc(placeOf(r)) + "｜" + (r.method === "dhl" ? "DHL 快遞" : "海運") + "<br>幣別 " + cur + "，匯率 " + r.rate + "（示範）<br>合計 " + money(r.total, cur, r.decimals.amt) + "</div></div>" +
+      '<div class="box"><h4>條件</h4>' + r.incoterm + " " + esc(placeOf(r)) + "｜" + (r.method === "dhl" ? "DHL 快遞" : "海運") + "<br>幣別 " + cur + "，匯率 " + r.rate + "<br>合計 " + money(r.total, cur, r.decimals.amt) + "</div></div>" +
       '<table class="it"><thead><tr><th>料號／品名</th><th class="r">數量</th><th class="r">單位成本 TWD</th><th class="r">牌價 ' + cur + '</th><th class="r">報價 ' + cur + '</th><th class="r">銷貨 TWD</th><th class="r">毛利率</th></tr></thead><tbody>' + rows + "</tbody></table>" +
       '<table class="tot"><tr><td>銷貨金額</td><td>' + twd(r.goodsTwd) + "</td></tr><tr><td>標準成本</td><td>" + twd(r.costTwd) + "</td></tr><tr><td>毛利</td><td>" + twd(gp) + '</td></tr><tr class="g"><td>產品毛利率</td><td>' + r.marginPct.toFixed(1) + "%</td></tr><tr><td>代收運雜費（不計毛利）</td><td>" + twd(r.chargesTwd) + "</td></tr></table>" +
       '<div style="margin-top:18px">' + stamp + "</div>" +
       (r.warnings.length ? '<ul style="margin:12px 0 0;padding-left:18px;color:#b5483b">' + r.warnings.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>" : "") +
       '<div class="sign"><div>業務</div><div>業務經理</div><div>總經理</div></div>' +
-      '<div class="foot">示範單據：公司、客戶、成本都是虛構的。毛利門檻（' + ERP.approval.managerBelowPct + "%／" + ERP.approval.gmBelowPct + "%）放在設定檔，可依公司規定調整。</div>";
+      '<div class="foot">核准門檻：毛利低於 ' + ERP.approval.managerBelowPct + "% 業務經理核准，低於 " + ERP.approval.gmBelowPct + "% 總經理核准。</div>";
   }
 
   function pickingHTML(snap, r) {
@@ -300,9 +302,8 @@
     return head("備料單", "單號 <b>" + esc(snap.no.replace("-Q", "-PK")) + "</b><br>依報價 " + esc(snap.no) + "<br>預計出貨 " + ymd(ship), snap, true) +
       '<p style="margin:0 0 12px">客戶 <b>' + esc(r.customer.name) + "</b>｜" + (r.method === "dhl" ? "DHL 快遞" : "海運") + "｜共 " + fmt(r.pack.cartons, 0) + " 箱。客戶確認訂單後才釋出給倉庫。</p>" +
       '<table class="it"><thead><tr><th>料號／品名</th><th>儲位</th><th class="r">需求量</th><th class="r">庫存</th><th class="r">缺料</th><th class="r">箱數</th><th>處理</th></tr></thead><tbody>' + rows + "</tbody></table>" +
-      '<p class="sub" style="font-size:11px;color:#667">庫存數字是 ERP 查詢當下的帳上數量（示範）。正式版可加上已被其他訂單保留的數量。</p>' +
-      '<div class="sign"><div>倉管</div><div>生管</div><div>覆核</div></div>' +
-      '<div class="foot">示範單據：料號、庫存、儲位都是虛構的。</div>';
+      '<p class="sub" style="font-size:11px;color:#667">庫存為 ERP 查詢當下的帳上數量，未扣除其他訂單保留量。</p>' +
+      '<div class="sign"><div>倉管</div><div>生管</div><div>覆核</div></div>';
   }
 
   function shippingHTML(snap, r) {
@@ -320,12 +321,12 @@
       ["台灣端費用", twd(r.sea.origin) + "，由" + who("origin") + "負擔"],
       ["海運費", twd(r.sea.ocean) + "，由" + who("ocean") + "負擔"],
       ["保險", r.incoterm === "CIF" ? twd(r.charges.insurance) + "，由我方投保" : "由客戶自理"],
-      ["訂艙", "出貨日前 5 個工作天跟貨代訂艙（示意）"]
+      ["訂艙", "出貨日前 5 個工作天向貨代訂艙"]
     ] : [
       ["寄送方式", "DHL Express，" + c.city + "（" + r.dhl.transit + "）"],
       ["計費重量", fmt(r.dhl.kg, 1) + " kg（實重和材積重取大）"],
       ["運費", twd(r.dhl.cost) + "，由" + who() + "負擔"],
-      ["叫件", "出貨日下午 3 點前在 DHL 網站叫件（示意）"]
+      ["叫件", "出貨日 15:00 前向 DHL 叫件"]
     ];
     var docs = ["商業發票 Commercial Invoice", "裝箱單 Packing List", sea ? "提單 B/L（貨代提供）" : "空運提單 AWB（DHL 提供）", "產地證明（客戶要求時）"];
     if (r.incoterm === "CIF") docs.push("保險單 Insurance Policy");
@@ -336,8 +337,7 @@
       '<table class="it"><tbody>' + rows.map(function (x) { return '<tr><td style="width:150px;color:#556">' + x[0] + "</td><td>" + x[1] + "</td></tr>"; }).join("") + "</tbody></table>" +
       '<div class="terms"><div><b>嘜頭 Shipping Marks</b><div class="marks">' + mark + "</div></div>" +
       '<div><b>要準備的文件</b><ul style="margin:4px 0 0;padding-left:18px">' + docs.map(function (d) { return "<li>" + d + "</li>"; }).join("") + "</ul></div></div>" +
-      '<div class="sign"><div>業務</div><div>船務</div><div>倉管</div></div>' +
-      '<div class="foot">示範單據：運費、航程、時程都是虛構的示範值，不是貨代或 DHL 的真實報價。</div>';
+      '<div class="sign"><div>業務</div><div>船務</div><div>倉管</div></div>';
   }
 
   /* ---------- 紀錄 ---------- */
@@ -415,7 +415,7 @@
     $("#rep").addEventListener("change", function (e) { state.rep = e.target.value; save(KEY.draft, state); });
     $("#sample").addEventListener("click", function () {
       state.lines = SAMPLES[state.customerId].map(function (l) { return { no: l.no, qty: l.qty, price: l.price == null ? "" : l.price }; });
-      renderLines(); toast("已載入範例訂單");
+      renderLines(); toast("已帶入常用品項");
     });
     $("#addline").addEventListener("click", function () {
       state.lines.push({ no: "", qty: "", price: "" }); renderLines();
@@ -480,7 +480,7 @@
       [KEY.draft, KEY.records, KEY.seq].forEach(drop);
       seedRecords(); state = defaultState();
       renderCustomer(); renderLines(); renderDocs(); renderRecords();
-      $("#reset-confirm").hidden = true; toast("已還原示範資料");
+      $("#reset-confirm").hidden = true; toast("資料已重設");
     });
     window.addEventListener("resize", fitPapers);
     window.addEventListener("afterprint", function () { $$(".paper").forEach(function (x) { x.classList.remove("print-target"); }); fitPapers(); });

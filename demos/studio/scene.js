@@ -1,4 +1,4 @@
-/* 程式產生的插畫「照片」：示範用，不使用任何真實照片或真人肖像 */
+/* 作品圖：用 SVG 程式繪製 */
 (function () {
   function rng(seed) {
     return function () {

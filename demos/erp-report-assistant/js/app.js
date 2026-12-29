@@ -132,7 +132,7 @@
   }
   function sqlBlock(id, params) {
     var text = QY.render(id, params);
-    return { text: text, html: '<div class="sql-tools"><span>SQL Server 語法，可以直接在 SSMS 執行（先跑 sql/01、02 建示範資料）</span><button class="btn sm ghost" type="button" data-copy>複製 SQL</button></div><pre class="code">' + highlight(text) + "</pre>" };
+    return { text: text, html: '<div class="sql-tools"><span>T-SQL（SQL Server）</span><button class="btn sm ghost" type="button" data-copy>複製 SQL</button></div><pre class="code">' + highlight(text) + "</pre>" };
   }
   function fillSql(details, id, params) {
     var b = sqlBlock(id, params);
@@ -165,7 +165,7 @@
     var rows = d.rows.map(function (r) { return d.cols.map(function (c) { return r[c[0]]; }); });
     var base = d.name + "_" + d.range.replace(/[^0-9\-]+/g, "_");
     if (fmt === "xlsx") {
-      download(new Blob([X.build(d.name, d.name + "（" + d.range + "）晟禾精密五金・示範資料", cols, rows)], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), base + ".xlsx");
+      download(new Blob([X.build(d.name, d.name + "（" + d.range + "）晟禾精密五金", cols, rows)], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), base + ".xlsx");
     } else {
       var lines = [cols.map(function (c) { return csvCell(c.label); }).join(",")].concat(rows.map(function (r) {
         return r.map(function (v, i) { return csvCell(v === null || v === undefined ? "" : cols[i].type === "pct" && typeof v === "number" ? (v * 100).toFixed(1) + "%" : v); }).join(",");
@@ -358,7 +358,7 @@
     fillSql(document.querySelector('[data-sql="shipments"]'), "shipments", { Start: state.start, End: state.end });
   }
 
-  // ---------------------------------------------------------------- 用中文問資料
+  // ---------------------------------------------------------------- 資料查詢
   var asked = 0;
   function renderChips() {
     $("ask-chips").innerHTML = QS.QUESTIONS.map(function (q) { return '<button type="button" class="chip" data-q="' + esc(q.text) + '">' + esc(q.text) + "</button>"; }).join("");
@@ -374,19 +374,19 @@
     var m = QS.match(text), out = $("ask-out"), id = "qa" + (++asked), html;
     if (!m.best) {
       var sugg = (m.near.length ? m.near : QS.QUESTIONS.slice(0, 3));
-      html = '<div class="qa" id="' + id + '"><div class="q"><span>' + esc(text) + '</span></div><div class="a"><div class="card miss"><p><b>示範版還不認得這個問題。</b></p><p class="hint">這裡沒有接 AI，只認得預先準備的 12 個問題。實際導入後，AI 會把任何問題轉成 SQL 去查。你可以試試：</p><div class="chips">' +
+      html = '<div class="qa" id="' + id + '"><div class="q"><span>' + esc(text) + '</span></div><div class="a"><div class="card miss"><p><b>找不到對應的查詢。</b></p><p class="hint">請換個說法，或從下列問題選一個：</p><div class="chips">' +
         sugg.map(function (q) { return '<button type="button" class="chip" data-q="' + esc(q.text) + '">' + esc(q.text) + "</button>"; }).join("") + "</div></div></div></div>";
       out.insertAdjacentHTML("afterbegin", html);
       out.querySelector("#" + id + " .chips").addEventListener("click", function (e) { var b = e.target.closest("[data-q]"); if (b) { $("ask-input").value = b.dataset.q; ask(b.dataset.q); } });
       trim(); scrollTo(id); return;
     }
     var a = QS.answer(db, m.best);
-    var shown = m.best.text !== text ? '<p class="src">理解成：「' + esc(m.best.text) + "」</p>" : "";
+    var shown = m.best.text !== text ? '<p class="src">對應查詢：「' + esc(m.best.text) + "」</p>" : "";
     html = '<div class="qa" id="' + id + '"><div class="q"><span>' + esc(text) + '</span></div><div class="a"><div class="card">' + shown +
       '<p class="ans">' + esc(a.answer) + '</p><div class="qa-chart"></div><div class="card-h" style="margin:16px 0 8px"><h2 style="font-size:16px">' + esc(QY.Q[a.query].title) + '</h2><span class="sub">' + a.rows.length + ' 筆</span>' +
       '<div class="card-tools"><button class="btn sm ghost" type="button" data-export="' + id + '" data-fmt="xlsx">匯出 Excel</button></div></div>' +
-      '<div class="tbl-wrap qa-table"></div><details class="sql" open><summary>這個答案背後的 SQL</summary></details>' +
-      '<p class="src" style="margin:10px 0 0">示範資料到 ' + md(TODAY) + "。示範版的答案用預先準備的規則算出來，跟上面這支 SQL 在 SQL Server 跑的結果一樣。</p></div></div></div>";
+      '<div class="tbl-wrap qa-table"></div><details class="sql" open><summary>檢視 SQL</summary></details>' +
+      '<p class="src" style="margin:10px 0 0">資料截至 ' + md(TODAY) + "</p></div></div></div>";
     out.insertAdjacentHTML("afterbegin", html);
     var box = $(id);
     chart(box.querySelector(".qa-chart"), a.chart);
@@ -404,15 +404,6 @@
     window.scrollTo({ top: top, behavior: "smooth" });
   }
 
-  // ---------------------------------------------------------------- 怎麼運作：資料表清單
-  function renderSchema() {
-    var desc = { Customers: "客戶、業務、月結天數", Items: "品項、標準成本、牌價、安全庫存", SalesOrders: "訂單、交期", SalesOrderLines: "訂單明細", Shipments: "出貨單",
-      ShipmentLines: "出貨明細：銷貨收入、銷貨成本", InventorySnapshots: "每月月底和今天的庫存", ARInvoices: "應收帳款（含稅）", ARReceipts: "收款紀錄" };
-    $("how-schema").innerHTML = Object.keys(desc).map(function (k) {
-      return "<div><b>" + k + "</b>" + desc[k] + "，" + F.num(window.ERP_DATA.tables[k].rows.length) + " 筆</div>";
-    }).join("");
-  }
-
   // ---------------------------------------------------------------- 分頁
   var renders = { overview: renderOverview, margin: renderMargin, ar: renderAR, stock: renderStock, ship: renderShip };
   function show(tab, noHash) {
@@ -420,7 +411,7 @@
     state.tab = tab;
     Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) { var on = b.dataset.tab === tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
     Array.prototype.forEach.call(document.querySelectorAll(".pane"), function (p) { p.classList.toggle("on", p.id === "tab-" + tab); });
-    $("filters").hidden = tab === "ask" || tab === "how";
+    $("filters").hidden = tab === "ask";
     syncFilters(); render();
     if (!noHash) { try { history.replaceState(null, "", "#" + tab); } catch (e) { /* file:// 開啟時有些瀏覽器不准改網址 */ } }
     var active = document.querySelector('.tab[data-tab="' + tab + '"]'); if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest", inline: "nearest" });
@@ -435,7 +426,7 @@
   $("d-start").max = $("d-end").max = TODAY;
   $("asof-top").textContent = TODAY.replace(/-/g, "/");
 
-  renderChips(); renderSchema();
+  renderChips();
   show((location.hash || "#overview").slice(1), true);
   window.addEventListener("hashchange", function () { show(location.hash.slice(1), true); });
 })();

@@ -14,9 +14,6 @@ a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-.demo-bar{background:#17202b;color:#e9edf2;font-size:13px;padding:7px 16px;text-align:center}
-.demo-bar a{color:#f4b393;margin-left:10px;text-decoration:none}
-
 /* header */
 .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top-in{display:flex;align-items:center;gap:20px;height:68px}
@@ -194,4 +191,4 @@ h2{font-size:clamp(24px,3vw,34px);line-height:1.35;margin:0 0 8px}
   .card{padding:18px}
   .info th{width:6em;padding-right:10px}
 }
-@media print{.demo-bar,.top,.toast,.burger{display:none}}
+@media print{.top,.toast,.burger{display:none}}

@@ -1,7 +1,5 @@
-// 「用中文問資料」的示範題庫。
-// 示範版沒有接 AI：只認得下面這些預先準備好的問題（換個說法也可以，靠關鍵字比對）。
-// 每一題都是用 js/reports.js 從示範資料即時算出答案，SQL 是 js/queries.js 裡同一支。
-// 實際導入時，這一層換成 AI：把老闆的問題轉成 SQL、檢查只能查詢後，用唯讀帳號在客戶內網執行。
+// 資料查詢的問題庫：輸入的問題用關鍵字比對到下面預先定義的查詢（換個說法也可以）。
+// 每一題用 js/reports.js 算出答案，SQL 是 js/queries.js 裡同一支。
 (function (g) {
   "use strict";
   var R = g.ERP_REPORTS || (typeof require !== "undefined" ? require("./reports.js") : null);
@@ -13,7 +11,7 @@
   function md(s) { return +s.slice(5, 7) + "/" + +s.slice(8, 10); }
   function monthName(s) { return +s.slice(5, 7) + " 月"; }
 
-  // 示範資料的「今天」和常用期間
+  // 資料的「今天」和常用期間
   function periods(today) {
     var thisStart = R.monthStart(today), lastEnd = R.eomonth(today, -1), lastStart = R.monthStart(lastEnd);
     var lastSame = lastEnd.slice(0, 8) + today.slice(8);

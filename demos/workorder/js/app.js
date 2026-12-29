@@ -1,4 +1,4 @@
-/* 工單與報工看板（靜態示範）。不彈出視窗，資料只存在瀏覽器。 */
+/* 虹橋精密 工單與報工看板（網頁版）。資料存在瀏覽器 localStorage。 */
 (function () {
   "use strict";
   var W = window.WO;
@@ -24,6 +24,7 @@
   function showTab(name) {
     $$(".tab").forEach(function (b) { var on = b.getAttribute("data-tab") === name; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
     $$(".pane").forEach(function (p) { p.classList.toggle("on", p.id === "tab-" + name); });
+    var tb = $("#t-" + name); if (tb) document.title = tb.textContent + "｜虹橋精密";
     if (name === "orders") renderOrders();
     if (name === "stations") renderStations();
     if (name === "report") renderReportForm();
@@ -89,9 +90,9 @@
   var armed = false, armTimer;
   $("#reset").addEventListener("click", function () {
     var b = this;
-    if (!armed) { armed = true; b.textContent = "再按一次確認重設"; b.classList.add("warn"); armTimer = setTimeout(function () { armed = false; b.textContent = "重設示範資料"; b.classList.remove("warn"); }, 4000); return; }
-    clearTimeout(armTimer); armed = false; b.textContent = "重設示範資料"; b.classList.remove("warn");
-    db = W.seed(today); db.day = today; save(); renderOrders(); toast("已重設成示範資料");
+    if (!armed) { armed = true; b.textContent = "再按一次確認重設"; b.classList.add("warn"); armTimer = setTimeout(function () { armed = false; b.textContent = "重設資料"; b.classList.remove("warn"); }, 4000); return; }
+    clearTimeout(armTimer); armed = false; b.textContent = "重設資料"; b.classList.remove("warn");
+    db = W.seed(today); db.day = today; save(); pickedOrder = null; pickedStation = null; renderOrders(); renderStations(); renderReportForm(); toast("資料已重設");
   });
 
   // ---------- 站別產量 ----------
@@ -163,6 +164,5 @@
     if (ev.status === "done") renderReportForm(); else renderStationPick();
   });
 
-  if (/\/demos\/workorder\//.test(location.pathname)) $("#backlink").setAttribute("href", "../../");
   renderOrders();
 })();

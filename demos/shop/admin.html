@@ -3,19 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>店家後台｜沐光髮研（示範）</title>
+<title>店家後台｜沐光髮研</title>
 <style>
 :root{--ink:#22252a;--muted:#6f747c;--bg:#f4f5f3;--line:#e3e5e1;--accent:#2f5d50;--warn:#b5483b;--ok:#2f7a4a}
 html{scrollbar-gutter:stable}*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.55}
 button,input,select{font-family:inherit;font-size:14px}
-.demo-note{background:#fff3e6;border-bottom:1px dashed #e0b48f;color:#8a5a3a;font-size:13px;text-align:center;padding:7px 12px}
-.login{min-height:calc(100vh - 36px);display:flex;align-items:center;justify-content:center;padding:20px}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .login .box{background:#fff;border-radius:16px;padding:30px;width:min(380px,100%);box-shadow:0 10px 40px rgba(0,0,0,.06)}
 .login input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;margin:6px 0 12px;background:#f8f8f7}
 .btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;font-weight:600}
 .btn.w{width:100%;padding:12px}.btn.l{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .app{display:none}.top{background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:56px}
-.top b{letter-spacing:.05em}.top a{color:#cfd6d2;font-size:13px}
+.top b{letter-spacing:.05em}.top a{color:#cfd6d2;font-size:13px;margin-left:14px}
 .wrap{max-width:1180px;margin:0 auto;padding:18px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
 .kpi{background:#fff;border-radius:12px;padding:14px 16px;border:1px solid var(--line)}.kpi small{color:var(--muted)}.kpi div{font-size:24px;font-weight:800;margin-top:2px}.kpi.w div{color:var(--warn)}
@@ -25,7 +24,7 @@ button,input,select{font-family:inherit;font-size:14px}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;white-space:nowrap}
 th.n,td.n{text-align:right;white-space:nowrap}
 .tag{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600}
-.t-待付款{background:#fdecea;color:var(--warn)}.t-已付款{background:#e8f0fb;color:#2c5fa8}.t-已出貨{background:#fff4e0;color:#9a6512}.t-已完成{background:#e6f3ea;color:var(--ok)}
+.t-新訂單{background:#fdecea;color:var(--warn)}.t-備貨中{background:#e8f0fb;color:#2c5fa8}.t-已出貨{background:#fff4e0;color:#9a6512}.t-已完成{background:#e6f3ea;color:var(--ok)}
 .type{font-size:12px;color:var(--muted)}tr.d td{background:#fafaf9;font-size:13px;color:var(--muted)}
 .st{padding:5px;border:1px solid var(--line);border-radius:6px}
 .bars .r{display:grid;grid-template-columns:190px 1fr 70px;gap:10px;align-items:center;margin:8px 0}.bars .t{background:#eef1ee;border-radius:6px;height:22px;overflow:hidden}.bars .t i{display:block;height:100%;background:var(--accent);border-radius:6px}
@@ -38,26 +37,22 @@ th.n,td.n{text-align:right;white-space:nowrap}
   table.resp thead{display:none}table.resp tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}table.resp td{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;border:0;padding:4px 2px;gap:6px 8px}table.resp td:before{content:attr(data-l);color:var(--muted);font-size:12px;margin-right:auto}
   table.resp td.n{text-align:right}table.resp tr.d td{display:block;padding:6px 4px;font-size:13px}table.resp tr.d td:before{content:none}
 }
-.demo-bar{background:#17202b;color:#e9edf2;font-size:13px;padding:7px 16px;text-align:center;line-height:1.6}.demo-bar a{color:#f4b393;margin-left:10px;text-decoration:none}@media print{.demo-bar{display:none!important}}
-.btn.warn{border-color:#b5483b;color:#b5483b}
 </style>
 </head>
 <body>
-<div class="demo-bar">示範後台：資料是假的，只存在你這台瀏覽器裡。直接按「登入」就能看。<a href="../../">← 回作品集</a></div>
 <div class="login" id="login"><div class="box">
-  <h2 style="margin:0 0 4px">沐光髮研 店家後台</h2><p style="color:var(--muted);margin:0 0 16px">訂單、叫貨量、庫存一頁管理</p>
-  <label>帳號</label><input value="demo" readonly><label>密碼</label><input type="password" value="demo1234" readonly>
-  <button class="btn w" onclick="enter()">登入（示範）</button>
-  <p style="font-size:12px;color:var(--muted);margin:12px 0 0">正式版會有真正的帳號權限，店長和員工可以分開設定能看到什麼。</p>
+  <h2 style="margin:0 0 16px">沐光髮研 店家後台</h2>
+  <form onsubmit="enter();return false"><label for="lu">帳號</label><input id="lu" value="muguang" autocomplete="off"><label for="lp">密碼</label><input id="lp" type="password" autocomplete="off">
+  <button class="btn w" type="submit">登入</button></form>
 </div></div>
 
 <div class="app" id="app">
-  <div class="top"><b>沐光髮研｜後台</b><span><a href="index.html">← 回購物網站</a></span></div>
+  <div class="top"><b>沐光髮研｜後台</b><span><a href="index.html" target="_blank" rel="noopener">查看商店</a><a href="#" onclick="logout();return false">登出</a></span></div>
   <div class="wrap">
     <div class="kpis" id="kpis"></div>
     <div class="tabs" id="tabs"><button class="on" data-t="orders">訂單</button><button data-t="restock">叫貨統計</button><button data-t="stock">庫存</button></div>
     <div class="panel" id="p-orders">
-      <div class="tools"><input id="q" placeholder="搜尋訂單編號、客人、電話"><select id="fs"><option value="">全部狀態</option><option>待付款</option><option>已付款</option><option>已出貨</option><option>已完成</option></select><select id="ft"><option value="">全部客人</option><option value="salon">髮廊批發</option><option value="retail">一般客人</option></select><span class="sp"></span><button class="btn l" onclick="exportCSV()">匯出 Excel（CSV）</button><button class="btn l" id="resetBtn" onclick="resetDemo()">重設示範資料</button></div>
+      <div class="tools"><input id="q" placeholder="搜尋訂單編號、客人、電話"><select id="fs"><option value="">全部狀態</option><option>新訂單</option><option>備貨中</option><option>已出貨</option><option>已完成</option></select><select id="ft"><option value="">全部客人</option><option value="salon">髮廊批發</option><option value="retail">一般客人</option></select><span class="sp"></span><button class="btn l" onclick="exportCSV()">匯出 Excel（CSV）</button></div>
       <table class="resp"><thead><tr><th>訂單編號</th><th>時間</th><th>客人</th><th>配送 / 付款</th><th class="n">金額</th><th>狀態</th><th></th></tr></thead><tbody id="tb"></tbody></table>
     </div>
     <div class="panel" id="p-restock" style="display:none">
@@ -67,7 +62,7 @@ th.n,td.n{text-align:right;white-space:nowrap}
       </div>
     </div>
     <div class="panel" id="p-stock" style="display:none">
-      <p style="margin:0 0 10px;color:var(--muted)">低於安全庫存的品項會標紅，首頁也會自動顯示「庫存少」。直接改數字就會存檔。</p>
+      <p style="margin:0 0 10px;color:var(--muted)">改完數字自動存檔。低於安全庫存時，商品頁會顯示剩餘數量。</p>
       <table class="resp"><thead><tr><th>品項</th><th>分類</th><th class="n">目前庫存</th><th class="n">安全庫存</th><th class="n">近 30 天賣出</th><th>建議</th></tr></thead><tbody id="stb"></tbody></table>
     </div>
   </div>
@@ -76,24 +71,25 @@ th.n,td.n{text-align:right;white-space:nowrap}
 <script src="data.js"></script>
 <script>
 var $ = function (id) { return document.getElementById(id); }, orders, stock, open = {};
-function enter() { sessionStorage.setItem('demo-admin', '1'); $('login').style.display = 'none'; $('app').style.display = 'block'; refresh(); }
-if (sessionStorage.getItem('demo-admin')) enter();
+function enter() { sessionStorage.setItem('muguang-admin', '1'); $('login').style.display = 'none'; $('app').style.display = 'block'; refresh(); }
+function logout() { sessionStorage.removeItem('muguang-admin'); $('app').style.display = 'none'; $('login').style.display = 'flex'; $('lp').value = ''; }
+if (sessionStorage.getItem('muguang-admin')) enter();
 function fmt(t) { var d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
 function refresh() { orders = loadOrders(); stock = loadStock(); kpis(); renderOrders(); renderRestock(); renderStock(); }
 function kpis() {
   var since = Date.now() - 30 * 864e5, recent = orders.filter(function (o) { return o.time > since; });
-  var rev = recent.filter(function (o) { return o.status !== '待付款'; }).reduce(function (s, o) { return s + o.total; }, 0);
-  var todo = orders.filter(function (o) { return o.status === '待付款' || o.status === '已付款'; }).length;
+  var rev = recent.reduce(function (s, o) { return s + o.total; }, 0);
+  var todo = orders.filter(function (o) { return o.status === '新訂單' || o.status === '備貨中'; }).length;
   var units = recent.filter(function (o) { return o.type === 'salon'; }).reduce(function (s, o) { return s + o.items.reduce(function (a, i) { return a + i.qty; }, 0); }, 0);
   var low = PRODUCTS.filter(function (p) { return stock[p.id] < p.safe; }).length;
-  $('kpis').innerHTML = '<div class="kpi"><small>近 30 天營收（已付款）</small><div>' + money(rev) + '</div></div><div class="kpi"><small>待處理訂單</small><div>' + todo + ' 筆</div></div><div class="kpi"><small>近 30 天髮廊叫貨</small><div>' + units + ' 件</div></div><div class="kpi ' + (low ? 'w' : '') + '"><small>低庫存品項</small><div>' + low + ' 項</div></div>';
+  $('kpis').innerHTML = '<div class="kpi"><small>近 30 天訂單金額</small><div>' + money(rev) + '</div></div><div class="kpi"><small>待處理訂單</small><div>' + todo + ' 筆</div></div><div class="kpi"><small>近 30 天髮廊叫貨</small><div>' + units + ' 件</div></div><div class="kpi ' + (low ? 'w' : '') + '"><small>低庫存品項</small><div>' + low + ' 項</div></div>';
 }
 function renderOrders() {
   var q = $('q').value.trim(), fs = $('fs').value, ft = $('ft').value;
   var list = orders.filter(function (o) { return (!fs || o.status === fs) && (!ft || o.type === ft) && (!q || (o.no + o.buyer + o.phone).indexOf(q) > -1); });
   $('tb').innerHTML = list.map(function (o) {
     var row = '<tr><td data-l="訂單編號"><b>' + o.no + '</b></td><td data-l="時間">' + fmt(o.time) + '</td><td data-l="客人">' + o.buyer + ' <span class="type">' + (o.type === 'salon' ? '髮廊' : '一般') + '</span></td><td data-l="配送 / 付款">' + o.ship + '・' + o.pay + '</td><td class="n" data-l="金額"><b>' + money(o.total) + '</b></td>' +
-      '<td data-l="狀態"><select class="st" data-no="' + o.no + '">' + ['待付款', '已付款', '已出貨', '已完成'].map(function (s) { return '<option' + (s === o.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select> <span class="tag t-' + o.status + '">' + o.status + '</span></td>' +
+      '<td data-l="狀態"><select class="st" data-no="' + o.no + '">' + STATUS.map(function (s) { return '<option' + (s === o.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select> <span class="tag t-' + o.status + '">' + o.status + '</span></td>' +
       '<td data-l="明細"><button class="btn l" data-open="' + o.no + '">' + (open[o.no] ? '收起' : '明細') + '</button></td></tr>';
     if (open[o.no]) row += '<tr class="d"><td colspan="7">' + o.items.map(function (i) { return i.name + (i.opt ? '（' + i.opt + '）' : '') + ' × ' + i.qty + '，單價 ' + money(i.price); }).join('<br>') + '<br>電話：' + o.phone + (o.note ? '<br>備註：' + o.note.replace(/</g, '&lt;') : '') + '</td></tr>';
     return row;
@@ -127,13 +123,6 @@ function exportCSV() {
   orders.forEach(function (o) { rows.push([o.no, new Date(o.time).toLocaleString('zh-TW'), o.buyer, o.type === 'salon' ? '髮廊' : '一般', o.phone, o.ship, o.pay, o.items.map(function (i) { return i.name + (i.opt ? '(' + i.opt + ')' : '') + 'x' + i.qty; }).join('；'), o.total, o.status]); });
   var csv = '\ufeff' + rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
   var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = '訂單匯出.csv'; a.click();
-}
-var resetArmed = 0, resetTimer;
-function resetDemo() {
-  var b = document.getElementById('resetBtn');
-  if (!resetArmed) { resetArmed = 1; b.textContent = '再按一次確認還原'; b.classList.add('warn'); toast('再按一次，就會清掉你剛剛的操作，還原成預設示範資料'); resetTimer = setTimeout(function () { resetArmed = 0; b.textContent = '重設示範資料'; b.classList.remove('warn'); }, 4000); return; }
-  clearTimeout(resetTimer); resetArmed = 0; b.textContent = '重設示範資料'; b.classList.remove('warn');
-  localStorage.removeItem(STORE_KEY); localStorage.removeItem(STOCK_KEY); open = {}; refresh(); toast('已還原');
 }
 var tt; function toast(m) { var el = $('toast'); el.textContent = m; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove('show'); }, 2000); }
 </script>

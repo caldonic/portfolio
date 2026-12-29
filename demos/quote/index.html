@@ -3,13 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Excel 一鍵轉報價單｜自動化小工具（示範）</title>
+<title>報價單製作｜崧聿五金</title>
 <style>
 :root{--ink:#1f2933;--muted:#687482;--bg:#eef1f4;--line:#dde3e9;--accent:#1f5fa8;--soft:#e8f0fa}
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.55}
 button,input,select,textarea{font-family:inherit;font-size:14px}
-.demo-note{background:#fff3e6;border-bottom:1px dashed #e0b48f;color:#8a5a3a;font-size:13px;text-align:center;padding:7px 12px}
-.top{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px}.top h1{margin:0;font-size:20px}.top p{margin:2px 0 0;color:var(--muted)}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.top h1{margin:0;font-size:18px}.top span{color:var(--muted);font-size:13px}
 .lay{display:grid;grid-template-columns:380px 1fr;gap:18px;padding:18px;max-width:1360px;margin:0 auto;align-items:start}
 .side{display:flex;flex-direction:column;gap:14px;position:sticky;top:12px}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
@@ -38,31 +37,30 @@ td input.q{width:64px;text-align:right;border:1px solid transparent;border-radiu
 .empty{color:var(--muted);text-align:center;padding:40px 0}
 @media (max-width:980px){.lay{grid-template-columns:minmax(0,1fr);padding:12px}.main{min-width:0}.bar{justify-content:stretch!important}.bar .btn{flex:1}.side{position:static}.paper{padding:24px 18px;min-height:0}.meta{grid-template-columns:1fr}.tt h3{font-size:20px}.ph{gap:10px}
   .tbl-wrap{overflow-x:auto}.tbl-wrap table{min-width:520px}.sumbox table{width:100%}}
-@media print{body{background:#fff}.demo-bar,.top,.side,.main .bar,td.rm{display:none!important}.lay{display:block;padding:0}.paper{box-shadow:none;max-width:none;padding:0;min-height:0}td input.q{border:0;background:none}@page{size:A4;margin:14mm}}
-.demo-bar{background:#17202b;color:#e9edf2;font-size:13px;padding:7px 16px;text-align:center;line-height:1.6}.demo-bar a{color:#f4b393;margin-left:10px;text-decoration:none}@media print{.demo-bar{display:none!important}}
+@media print{body{background:#fff}.top,.side,.main .bar,td.rm{display:none!important}.lay{display:block;padding:0}.paper{box-shadow:none;max-width:none;padding:0;min-height:0}td input.q{border:0;background:none}@page{size:A4;margin:14mm}}
 </style>
 </head>
 <body>
-<div class="demo-bar">示範工具：公司名稱、料號、價格都是虛構的。你選的檔案只在瀏覽器裡處理，不會上傳到任何地方。<a href="../../">← 回作品集</a></div>
-<div class="top"><h1>Excel 一鍵轉報價單</h1><p>把現有的料號價格表拖進來，選好客戶和幣別，馬上產生可以列印或存成 PDF 的報價單。</p></div>
+<div class="top"><h1>報價單製作</h1><span>崧聿五金有限公司</span></div>
 <div class="lay">
   <div class="side">
     <div class="card">
       <h2><i>1</i>匯入價格表</h2>
-      <label class="drop" id="drop"><input type="file" id="file" accept=".xlsx,.csv,.txt" hidden><b>把 Excel 或 CSV 拖到這裡</b>或點一下選擇檔案（.xlsx / .csv，Big5 編碼也可以）</label>
-      <div class="links"><button class="btn" onclick="loadSample()">載入範例資料</button><button class="btn" onclick="downloadSample()">下載範例檔</button></div>
+      <label class="drop" id="drop"><input type="file" id="file" accept=".xlsx,.csv,.txt" hidden><b>拖曳 Excel 或 CSV 檔到此處</b>或點選選擇檔案（.xlsx／.csv，支援 Big5 編碼）</label>
+      <div class="links"><button class="btn" onclick="loadSample()">預設價格表</button><button class="btn" onclick="downloadSample()">下載匯入範本</button></div>
       <div class="msg" id="msg"></div>
+      <p class="privacy">檔案只在本機處理，不會上傳。</p>
     </div>
     <div class="card">
       <h2><i>2</i>確認欄位</h2>
       <div class="g2" id="mapping"></div>
-      <p class="privacy">工具會依標題自動對應「品名、規格、數量、單位、單價」，對錯了在這裡改就好。</p>
+      <p class="privacy">依欄位標題自動對應，可手動調整。</p>
     </div>
     <div class="card">
       <h2><i>3</i>報價設定</h2>
       <div class="g2">
-        <div class="f" style="grid-column:1/-1"><label>客戶名稱</label><input id="cust" value="Sakura Trading Co., Ltd.（示範）"></div>
-        <div class="f"><label>聯絡人</label><input id="contact" value="Mr. Tanaka"></div>
+        <div class="f" style="grid-column:1/-1"><label>客戶名稱</label><input id="cust" value="Tomioka Shoji Co., Ltd."></div>
+        <div class="f"><label>聯絡人</label><input id="contact" value="Mr. K. Tanaka"></div>
         <div class="f"><label>報價日期</label><input id="date" type="date"></div>
         <div class="f"><label>幣別</label><select id="cur"><option value="TWD">新台幣 TWD</option><option value="USD" selected>美元 USD</option><option value="JPY">日圓 JPY</option></select></div>
         <div class="f"><label>匯率（1 外幣 = ? 台幣）</label><input id="rate" type="number" step="0.01" value="32.5"></div>
@@ -87,12 +85,12 @@ var $ = function (id) { return document.getElementById(id); };
 var FIELDS = [['name', '品名', /品名|名稱|品項|item|desc|product/i], ['spec', '規格', /規格|型號|spec|model|尺寸/i], ['qty', '數量', /數量|qty|quantity|pcs/i], ['unit', '單位', /單位|unit|uom/i], ['price', '單價（成本）', /單價|價格|price|cost|成本/i], ['code', '料號', /料號|品號|編號|part|code|sku/i], ['nameEn', '英文品名（英文報價用）', /英文品名|英文名稱|english name|description/i], ['specEn', '英文規格（英文報價用）', /英文規格|english spec/i]];
 var head = [], rows = [], map = {}, items = [];
 var SAMPLE = [['料號', '品名', '規格', '數量', '單位', '單價', '英文品名', '英文規格'],
-  ['HB-M8-30', '不鏽鋼六角螺栓', 'SUS304 M8×30', 2000, 'pcs', 3.2, 'Stainless Hex Bolt', 'SUS304 M8×30'], ['HN-M8', '不鏽鋼六角螺帽', 'SUS304 M8', 2000, 'pcs', 1.1, 'Stainless Hex Nut', 'SUS304 M8'], ['FW-M8', '平華司', 'SUS304 M8 t1.6', 4000, 'pcs', 0.45, 'Flat Washer', 'SUS304 M8 t1.6'],
-  ['BR-6204', '深溝滾珠軸承', '6204ZZ', 300, 'pcs', 38, 'Deep Groove Ball Bearing', '6204ZZ'], ['SP-0832', '壓縮彈簧', '線徑0.8 外徑8 L32', 1500, 'pcs', 2.6, 'Compression Spring', 'Wire 0.8 OD 8 L32'], ['AL-BK-120', '鋁合金固定座', 'A6061 陽極黑 120mm', 200, 'pcs', 86, 'Aluminum Mounting Bracket', 'A6061 Black Anodized 120mm'],
-  ['PN-6-40', '定位銷', 'SUJ2 Ø6×40', 800, 'pcs', 4.8, 'Dowel Pin', 'SUJ2 Ø6×40'], ['CS-M5-12', '內六角螺絲', '12.9級 M5×12', 5000, 'pcs', 1.35, 'Socket Head Cap Screw', 'Grade 12.9 M5×12'], ['GK-80', '耐油墊片', 'NBR Ø80', 600, 'pcs', 9.5, 'Oil-Resistant Gasket', 'NBR Ø80'], ['BX-01', '出口紙箱', '五層 60×40×30', 40, 'box', 65, 'Export Carton', '5-ply 60×40×30']];
+  ['HB-M8-30', '不鏽鋼六角螺栓', 'SUS304 M8×30', 2400, 'pcs', 3.28, 'Stainless Hex Bolt', 'SUS304 M8×30'], ['HN-M8', '不鏽鋼六角螺帽', 'SUS304 M8', 2400, 'pcs', 1.12, 'Stainless Hex Nut', 'SUS304 M8'], ['FW-M8', '平華司', 'SUS304 M8 t1.6', 4800, 'pcs', 0.46, 'Flat Washer', 'SUS304 M8 t1.6'],
+  ['BR-6204', '深溝滾珠軸承', '6204ZZ', 360, 'pcs', 37.5, 'Deep Groove Ball Bearing', '6204ZZ'], ['SP-0832', '壓縮彈簧', '線徑0.8 外徑8 L32', 1500, 'pcs', 2.65, 'Compression Spring', 'Wire 0.8 OD 8 L32'], ['AL-BK-120', '鋁合金固定座', 'A6061 陽極黑 120mm', 240, 'pcs', 86.4, 'Aluminum Mounting Bracket', 'A6061 Black Anodized 120mm'],
+  ['PN-6-40', '定位銷', 'SUJ2 Ø6×40', 850, 'pcs', 4.75, 'Dowel Pin', 'SUJ2 Ø6×40'], ['CS-M5-12', '內六角螺絲', '12.9級 M5×12', 5000, 'pcs', 1.36, 'Socket Head Cap Screw', 'Grade 12.9 M5×12'], ['GK-80', '耐油墊片', 'NBR Ø80', 600, 'pcs', 9.8, 'Oil-Resistant Gasket', 'NBR Ø80'], ['BX-01', '出口紙箱', '五層 60×40×30', 36, 'box', 64, 'Export Carton', '5-ply 60×40×30']];
 var L = {
-  zh: { title: '報 價 單', sub: 'QUOTATION', no: '報價單號', date: '報價日期', cust: '客戶名稱', contact: '聯絡人', valid: '有效期限', terms: '交貨條件', cur: '幣別', cols: ['#', '料號', '品名 / 規格', '數量', '單位', '單價', '金額'], sub2: '小計', disc: '折扣', tax: '營業稅 5%', inc: '（含稅）', zero: '營業稅（零稅率）', total: '總計', sign1: '報價人簽章', sign2: '客戶確認回簽', days: '天', empty: '先在左邊匯入價格表或載入範例資料' },
-  en: { title: 'QUOTATION', sub: '報價單', no: 'Quote No.', date: 'Date', cust: 'Customer', contact: 'Attn.', valid: 'Valid until', terms: 'Terms', cur: 'Currency', cols: ['#', 'Part No.', 'Description', 'Qty', 'Unit', 'Unit Price', 'Amount'], sub2: 'Subtotal', disc: 'Discount', tax: 'VAT 5%', inc: '(tax incl.)', zero: 'VAT (zero-rated export)', total: 'Total', sign1: 'Authorized Signature', sign2: 'Customer Acceptance', days: 'days', empty: 'Import a price list on the left, or load the sample data.' }
+  zh: { title: '報 價 單', sub: 'QUOTATION', no: '報價單號', date: '報價日期', cust: '客戶名稱', contact: '聯絡人', valid: '有效期限', terms: '交貨條件', cur: '幣別', cols: ['#', '料號', '品名 / 規格', '數量', '單位', '單價', '金額'], sub2: '小計', disc: '折扣', tax: '營業稅 5%', inc: '（含稅）', zero: '營業稅（零稅率）', total: '總計', sign1: '報價人簽章', sign2: '客戶確認回簽', days: '天', empty: '尚無品項，請先匯入價格表。' },
+  en: { title: 'QUOTATION', sub: '報價單', no: 'Quote No.', date: 'Date', cust: 'Customer', contact: 'Attn.', valid: 'Valid until', terms: 'Terms', cur: 'Currency', cols: ['#', 'Part No.', 'Description', 'Qty', 'Unit', 'Unit Price', 'Amount'], sub2: 'Subtotal', disc: 'Discount', tax: 'VAT 5%', inc: '(tax incl.)', zero: 'VAT (zero-rated export)', total: 'Total', sign1: 'Authorized Signature', sign2: 'Customer Acceptance', days: 'days', empty: 'No items.' }
 };
 $('date').value = new Date().toISOString().slice(0, 10);
 
@@ -164,8 +162,8 @@ $('file').onchange = function () { if (this.files[0]) handleFile(this.files[0]);
 ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('on'); }); });
 ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('on'); }); });
 drop.addEventListener('drop', function (e) { if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
-function loadSample() { setData(SAMPLE.map(function (r) { return r.slice(); })); $('msg').className = 'msg'; $('msg').textContent = '已載入範例：10 項五金零件（虛構資料，含英文品名，切到英文報價單就會換成英文）。'; }
-function downloadSample() { download('範例價格表.csv', toCSV(SAMPLE)); }
+function loadSample() { setData(SAMPLE.map(function (r) { return r.slice(); })); $('msg').className = 'msg'; $('msg').textContent = '已載入預設價格表，共 ' + (SAMPLE.length - 1) + ' 列。'; }
+function downloadSample() { download('價格表匯入範本.csv', toCSV(SAMPLE)); }
 
 /* ---------- 欄位對應與計算 ---------- */
 function setData(data) {
@@ -196,7 +194,7 @@ function upperTW(n) {
 function quoteNo() { return 'Q' + $('date').value.replace(/-/g, '') + '-01'; }
 function render() {
   var en = $('lang').value === 'en', t = L[$('lang').value], c = calc(), d = new Date($('date').value || Date.now()); d.setDate(d.getDate() + (num($('valid').value) || 30));
-  var h = '<div class="ph"><div class="co"><b>禾豐精密五金有限公司</b><span>HEFENG PRECISION HARDWARE CO., LTD.（虛構公司，示範用）</span></div><div class="tt"><h3>' + t.title + '</h3><div>' + t.sub + '</div></div></div>';
+  var h = '<div class="ph"><div class="co"><b>崧聿五金有限公司</b><span>SUNG YU HARDWARE CO., LTD.</span></div><div class="tt"><h3>' + t.title + '</h3><div>' + t.sub + '</div></div></div>';
   h += '<div class="meta"><div><span>' + t.cust + '</span>' + esc($('cust').value) + '</div><div><span>' + t.no + '</span>' + quoteNo() + '</div><div><span>' + t.contact + '</span>' + esc($('contact').value) + '</div><div><span>' + t.date + '</span>' + ($('date').value || '') + '</div><div><span>' + t.terms + '</span>' + esc($('terms').value) + '</div><div><span>' + t.valid + '</span>' + d.toISOString().slice(0, 10) + '</div><div><span>' + t.cur + '</span>' + c.cur + '</div></div>';
   if (!items.length) { $('paper').innerHTML = h + '<div class="empty">' + t.empty + '</div>'; return; }
   h += '<div class="tbl-wrap"><table><thead><tr>' + t.cols.map(function (x, i) { return '<th' + (i >= 3 && i !== 4 ? ' class="n"' : '') + '>' + x + '</th>'; }).join('') + '<th class="rm"></th></tr></thead><tbody>';

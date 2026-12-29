@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>沐光髮研 MUGUANG Hair Lab｜沙龍級髮品（示範購物網站）</title>
+<title>沐光髮研 MUGUANG Hair Lab｜染膏・護髮・燙髮劑｜髮廊批發</title>
+<meta name="description" content="沐光髮研的染膏、雙氧乳、護髮、燙髮劑與洗髮精。零售滿 NT$1,500 免運，合作髮廊可用批發價叫貨。">
 <style>
 :root{--ink:#22252a;--muted:#6f747c;--bg:#fbfaf8;--line:#e7e3dd;--accent:#2f5d50;--accent2:#e6efe9;--warn:#b5483b}
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
 button,input,select,textarea{font-family:inherit;font-size:15px}
 .wrap{max-width:1140px;margin:0 auto;padding:0 18px}
-.demo-note{background:#fff3e6;border-bottom:1px dashed #e0b48f;color:#8a5a3a;font-size:13px;text-align:center;padding:7px 12px}
 header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:20}
 .bar{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
 .logo{font-weight:800;letter-spacing:.06em;font-size:18px}.logo span{color:var(--accent)}
@@ -56,16 +56,14 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 .box h3{margin:0 0 14px}.fld{margin-bottom:12px}.fld label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
 .fld input,.fld textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px}
 .opts{display:flex;gap:8px;flex-wrap:wrap}.opts label{border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:14px;color:var(--ink)}.opts input{margin:0 6px 0 0}.fld .opts label{display:inline-flex;align-items:center;margin:0;font-size:14px;color:var(--ink)}.fld .opts input{width:auto;padding:0}
-.paynote{background:#fff3e6;color:#8a5a3a;border-radius:8px;padding:10px 12px;font-size:13px;margin:6px 0 12px}
+.paynote{background:#f4f2ef;color:var(--muted);border-radius:8px;padding:10px 12px;font-size:13px;margin:6px 0 12px}
 .ok{text-align:center}.ok .no{font-size:22px;font-weight:800;color:var(--accent);margin:6px 0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.3s;z-index:60;pointer-events:none}.toast.show{opacity:1}
 @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.hero .wrap{grid-template-columns:1fr}.why{grid-template-columns:1fr}.hero{padding:34px 0}}
 @media (max-width:560px){.card .b{padding:10px}.card h3{font-size:14px}.row{flex-direction:column;align-items:stretch}.qty{justify-content:space-between}.qty input{flex:1}}
-.demo-bar{background:#17202b;color:#e9edf2;font-size:13px;padding:7px 16px;text-align:center;line-height:1.6}.demo-bar a{color:#f4b393;margin-left:10px;text-decoration:none}@media print{.demo-bar{display:none!important}}
 </style>
 </head>
 <body>
-<div class="demo-bar">示範作品：品牌、商品、價格都是虛構的，結帳不會扣款。<a href="../../">← 回作品集</a></div>
 <header><div class="wrap bar">
   <div class="logo">沐光髮研 <span>MUGUANG</span></div>
   <button class="cart-btn" onclick="openCart()">購物車 <b id="cnt">0</b></button>
@@ -73,8 +71,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 
 <div class="hero"><div class="wrap">
   <div>
-    <h1>沙龍在用的髮品，<br>在家也買得到。</h1>
-    <p>染膏、護髮、燙髮劑一站購足。髮廊夥伴切換「沙龍批發」即可看批發價，達最低量直接叫貨。</p>
+    <h1>髮廊用的染膏、護髮<br>和燙髮劑</h1>
+    <p>一般客人照零售價購買。合作髮廊請切到「沙龍批發」看批發價，每項有最低叫貨量。</p>
     <div class="badges"><span>滿 NT$1,500 免運</span><span>下午 3 點前下單當天出貨</span><span>7-11 取貨</span></div>
   </div>
   <div class="hero-art" id="heroArt"></div>
@@ -85,15 +83,15 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
     <div class="seg" id="seg"><button data-m="retail" class="on">一般購買</button><button data-m="salon">沙龍批發</button></div>
     <div class="cats" id="cats"></div>
   </div>
-  <div class="tip" id="tip">批發模式：顯示批發價，每項商品有最低叫貨量，數量會自動帶入。實際上線時，批發價只對審核過的髮廊帳號開放。</div>
+  <div class="tip" id="tip">批發價限合作髮廊，數量從最低叫貨量開始算。第一次叫貨請在備註寫上髮廊名稱和統一編號。</div>
   <div class="grid" id="grid"></div>
   <div class="why">
-    <div><h4>原廠公司貨</h4><p>每批附效期，標示清楚，染膏保存期限至少 18 個月。</p></div>
-    <div><h4>髮廊叫貨更省事</h4><p>常用品項存成清單，下次一鍵再訂；後台看得到每月叫貨量。</p></div>
-    <div><h4>手機下單</h4><p>整個網站一頁搞定，手機上也能快速找到色號下單。</p></div>
+    <div><h4>出貨時間</h4><p>平日下午 3 點前的訂單當天寄出，之後的隔天寄。週六日和國定假日不出貨。</p></div>
+    <div><h4>效期</h4><p>每批外盒標製造日期和效期。染膏未開封可放 3 年，開封後建議半年內用完。</p></div>
+    <div><h4>退換貨</h4><p>未拆封商品到貨 7 天內可以退換。色號選錯可換一次，來回運費我們出。</p></div>
   </div>
 </main>
-<footer><div class="wrap">© 沐光髮研 MUGUANG（虛構品牌，作品集示範）｜網站設計與製作：Joseph｜<a href="admin.html">查看店家後台示範 →</a></div></footer>
+<footer><div class="wrap">© 2026 沐光髮研 MUGUANG Hair Lab｜網站設計：Joseph</div></footer>
 
 <div class="shade" id="shade" onclick="closeAll()"></div>
 <aside class="drawer" id="drawer">
@@ -112,26 +110,24 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   <div class="fld"><label>收件人姓名（或髮廊名稱）</label><input id="fName" placeholder="例：王小姐"></div>
   <div class="fld"><label>手機</label><input id="fPhone" inputmode="tel" placeholder="09xx-xxx-xxx"></div>
   <div class="fld"><label>取貨方式</label><div class="opts"><label><input type="radio" name="ship" value="宅配" checked>宅配到府</label><label><input type="radio" name="ship" value="7-11 取貨">7-11 取貨</label></div></div>
-  <div class="fld"><label>地址或取貨門市</label><input id="fAddr" placeholder="示範用，可隨意填"></div>
-  <div class="fld"><label>付款方式</label><div class="opts"><label><input type="radio" name="pay" value="信用卡" checked>信用卡</label><label><input type="radio" name="pay" value="ATM 轉帳">ATM 轉帳</label><label><input type="radio" name="pay" value="貨到付款">貨到付款</label></div></div>
-  <div class="paynote">示範網站不會扣款。正式上線時，這一步會轉到綠界或藍新等金流的付款頁，信用卡資料由金流公司處理，網站本身不會經手。</div>
+  <div class="fld"><label>地址或取貨門市</label><input id="fAddr" placeholder="宅配請填地址，超商請填門市名稱"></div>
+  <div class="paynote" id="payNote"></div>
   <div class="fld"><label>備註</label><textarea id="fNote" rows="2" placeholder="例：請附發票"></textarea></div>
   <div class="sum t"><span>應付金額</span><span id="payTot"></span></div>
-  <button class="big" onclick="placeOrder()">送出訂單（示範）</button>
+  <button class="big" onclick="placeOrder()">送出訂單</button>
   <button class="big" style="background:#fff;color:var(--ink);border:1px solid var(--line)" onclick="closeAll()">回購物車</button>
 </div></div>
 
 <div class="modal" id="done"><div class="box ok">
-  <h3>訂單已成立</h3><div>訂單編號</div><div class="no" id="doneNo"></div>
-  <p style="color:var(--muted)">正式網站會寄出確認信與簡訊。這筆示範訂單已經出現在店家後台，可以點下面按鈕去看。</p>
-  <a class="big" style="display:block;text-decoration:none" href="admin.html">打開店家後台</a>
-  <button class="big" style="background:#fff;color:var(--ink);border:1px solid var(--line)" onclick="closeAll()">繼續逛</button>
+  <h3>訂單已送出</h3><div>訂單編號</div><div class="no" id="doneNo"></div>
+  <p style="color:var(--muted)" id="donePay"></p>
+  <button class="big" onclick="closeAll()">繼續購物</button>
 </div></div>
 <div class="toast" id="toast"></div>
 
 <script src="data.js"></script>
 <script>
-var mode = 'retail', cat = '全部', cart = JSON.parse(localStorage.getItem('demo-hairlab-cart') || '[]');
+var mode = 'retail', cat = '全部', cart = JSON.parse(localStorage.getItem('muguang-cart') || '[]');
 var $ = function (id) { return document.getElementById(id); };
 $('heroArt').innerHTML = [0, 2, 6].map(function (i) { return '<img src="' + productSVG(PRODUCTS[i]) + '" alt="">'; }).join('');
 var cats = ['全部'].concat(PRODUCTS.map(function (p) { return p.cat; }).filter(function (c, i, a) { return a.indexOf(c) === i; }));
@@ -163,7 +159,7 @@ $('grid').onclick = function (e) {
 };
 function line(c) { var p = PRODUCTS.filter(function (x) { return x.id === c.id; })[0]; return { p: p, price: mode === 'salon' ? p.whole : p.price }; }
 function totals() { var sub = cart.reduce(function (s, c) { return s + line(c).price * c.qty; }, 0); var ship = sub === 0 || sub >= 1500 ? 0 : 100; return { sub: sub, ship: ship, tot: sub + ship }; }
-function save() { localStorage.setItem('demo-hairlab-cart', JSON.stringify(cart)); }
+function save() { localStorage.setItem('muguang-cart', JSON.stringify(cart)); }
 function renderCart() {
   $('cnt').textContent = cart.reduce(function (s, c) { return s + c.qty; }, 0);
   $('list').innerHTML = cart.length ? cart.map(function (c, i) { var l = line(c); return '<div class="ci"><img src="' + productSVG(l.p) + '" alt=""><div>' + l.p.name + '<br><small>' + (c.opt ? c.opt + '・' : '') + money(l.price) + ' × ' + c.qty + '</small></div><div style="text-align:right"><b>' + money(l.price * c.qty) + '</b><br><button class="rm" data-i="' + i + '">移除</button></div></div>'; }).join('') : '<p style="color:var(--muted);text-align:center;margin-top:40px">購物車是空的</p>';
@@ -172,17 +168,21 @@ function renderCart() {
 $('list').onclick = function (e) { if (e.target.dataset.i != null) { cart.splice(+e.target.dataset.i, 1); save(); renderCart(); } };
 function openCart() { $('drawer').classList.add('open'); $('shade').classList.add('open'); }
 function closeAll() { ['drawer', 'shade', 'checkout', 'done'].forEach(function (id) { $(id).classList.remove('open'); }); }
-function openCheckout() { $('drawer').classList.remove('open'); $('shade').classList.remove('open'); $('payTot').textContent = money(totals().tot); $('checkout').classList.add('open'); }
+function shipVal() { return document.querySelector('input[name=ship]:checked').value; }
+function payNote() { var s = shipVal(); $('payNote').textContent = mode === 'salon' ? '付款方式：合作髮廊月結，每月 5 日寄對帳單。' : (s === '宅配' ? '付款方式：貨到付款，宅配人員收款。' : '付款方式：7-11 取貨付款。'); }
+[].forEach.call(document.querySelectorAll('input[name=ship]'), function (r) { r.onchange = payNote; });
+function openCheckout() { $('drawer').classList.remove('open'); $('shade').classList.remove('open'); $('payTot').textContent = money(totals().tot); payNote(); $('checkout').classList.add('open'); }
 function placeOrder() {
   var name = $('fName').value.trim(), phone = $('fPhone').value.trim();
   if (!name || !phone) { toast('請填姓名和手機'); return; }
   var orders = loadOrders(), no = newOrderNo(), t = totals();
-  orders.unshift({ no: no, time: Date.now(), buyer: name, type: mode, phone: phone, ship: document.querySelector('input[name=ship]:checked').value, pay: document.querySelector('input[name=pay]:checked').value,
-    items: cart.map(function (c) { var l = line(c); return { id: c.id, name: l.p.name, opt: c.opt, qty: c.qty, price: l.price }; }), total: t.tot, status: '待付款', note: $('fNote').value.trim() });
+  var ship = shipVal(), pay = payOf(ship, mode);
+  orders.unshift({ no: no, time: Date.now(), buyer: name, type: mode, phone: phone, ship: ship, pay: pay,
+    items: cart.map(function (c) { var l = line(c); return { id: c.id, name: l.p.name, opt: c.opt, qty: c.qty, price: l.price }; }), total: t.tot, status: '新訂單', note: $('fNote').value.trim() });
   saveOrders(orders);
   cart.forEach(function (c) { stock[c.id] = Math.max(0, stock[c.id] - c.qty); }); saveStock(stock);
   cart = []; save(); renderCart(); render();
-  $('checkout').classList.remove('open'); $('doneNo').textContent = no; $('done').classList.add('open');
+  $('checkout').classList.remove('open'); $('doneNo').textContent = no; $('donePay').textContent = '應付 ' + money(t.tot) + '，' + pay + '。'; $('done').classList.add('open');
 }
 var tt; function toast(m) { var el = $('toast'); el.textContent = m; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove('show'); }, 2200); }
 render(); renderCart();

@@ -289,7 +289,7 @@ SHIP_JOIN +
     },
   };
 
-  // 參數宣告：示範資料的「今天」固定是 2026-12-28；正式環境用 CAST(GETDATE() AS date)
+  // 參數宣告：資料的「今天」是 2026-12-28；排程執行時用 CAST(GETDATE() AS date)
   function render(id, values) {
     var q = Q[id];
     var head = q.params.map(function (p) {
