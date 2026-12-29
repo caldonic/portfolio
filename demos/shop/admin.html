@@ -6,7 +6,7 @@
 <title>店家後台｜沐光髮研（示範）</title>
 <style>
 :root{--ink:#22252a;--muted:#6f747c;--bg:#f4f5f3;--line:#e3e5e1;--accent:#2f5d50;--warn:#b5483b;--ok:#2f7a4a}
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.55}
+html{scrollbar-gutter:stable}*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.55}
 button,input,select{font-family:inherit;font-size:14px}
 .demo-note{background:#fff3e6;border-bottom:1px dashed #e0b48f;color:#8a5a3a;font-size:13px;text-align:center;padding:7px 12px}
 .login{min-height:calc(100vh - 36px);display:flex;align-items:center;justify-content:center;padding:20px}
@@ -23,7 +23,7 @@ button,input,select{font-family:inherit;font-size:14px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}.tools input,.tools select{padding:8px 10px;border:1px solid var(--line);border-radius:8px}.tools .sp{flex:1}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;white-space:nowrap}
-td.n{text-align:right;white-space:nowrap}
+th.n,td.n{text-align:right;white-space:nowrap}
 .tag{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600}
 .t-待付款{background:#fdecea;color:var(--warn)}.t-已付款{background:#e8f0fb;color:#2c5fa8}.t-已出貨{background:#fff4e0;color:#9a6512}.t-已完成{background:#e6f3ea;color:var(--ok)}
 .type{font-size:12px;color:var(--muted)}tr.d td{background:#fafaf9;font-size:13px;color:var(--muted)}
@@ -36,7 +36,7 @@ td.n{text-align:right;white-space:nowrap}
 @media (max-width:820px){
   .kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.bars .r{grid-template-columns:110px 1fr 56px}.bars .r span:first-child{font-size:12px}
   table.resp thead{display:none}table.resp tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}table.resp td{display:flex;justify-content:space-between;border:0;padding:4px 2px;gap:12px}table.resp td:before{content:attr(data-l);color:var(--muted);font-size:12px}
-  table.resp td.n{text-align:right}table.resp tr.d{display:none}
+  table.resp td.n{text-align:right}table.resp tr.d td{display:block;padding:6px 4px;font-size:13px}table.resp tr.d td:before{content:none}
 }
 .demo-bar{background:#17202b;color:#e9edf2;font-size:13px;padding:7px 16px;text-align:center;line-height:1.6}.demo-bar a{color:#f4b393;margin-left:10px;text-decoration:none}@media print{.demo-bar{display:none!important}}
 .btn.warn{border-color:#b5483b;color:#b5483b}
@@ -131,7 +131,7 @@ function exportCSV() {
 var resetArmed = 0, resetTimer;
 function resetDemo() {
   var b = document.getElementById('resetBtn');
-  if (!resetArmed) { resetArmed = 1; b.textContent = '再按一次確認還原'; b.classList.add('warn'); toast('再按一次「重設示範資料」就會還原成預設'); resetTimer = setTimeout(function () { resetArmed = 0; b.textContent = '重設示範資料'; b.classList.remove('warn'); }, 4000); return; }
+  if (!resetArmed) { resetArmed = 1; b.textContent = '再按一次確認還原'; b.classList.add('warn'); toast('再按一次，就會清掉你剛剛的操作，還原成預設示範資料'); resetTimer = setTimeout(function () { resetArmed = 0; b.textContent = '重設示範資料'; b.classList.remove('warn'); }, 4000); return; }
   clearTimeout(resetTimer); resetArmed = 0; b.textContent = '重設示範資料'; b.classList.remove('warn');
   localStorage.removeItem(STORE_KEY); localStorage.removeItem(STOCK_KEY); open = {}; refresh(); toast('已還原');
 }

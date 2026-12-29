@@ -84,12 +84,12 @@ Payment: T/T 30% deposit, 70% before shipment.</textarea></div>
 </div>
 <script>
 var $ = function (id) { return document.getElementById(id); };
-var FIELDS = [['name', '品名', /品名|名稱|品項|item|desc|product/i], ['spec', '規格', /規格|型號|spec|model|尺寸/i], ['qty', '數量', /數量|qty|quantity|pcs/i], ['unit', '單位', /單位|unit|uom/i], ['price', '單價（成本）', /單價|價格|price|cost|成本/i], ['code', '料號', /料號|品號|編號|part|code|sku/i]];
+var FIELDS = [['name', '品名', /品名|名稱|品項|item|desc|product/i], ['spec', '規格', /規格|型號|spec|model|尺寸/i], ['qty', '數量', /數量|qty|quantity|pcs/i], ['unit', '單位', /單位|unit|uom/i], ['price', '單價（成本）', /單價|價格|price|cost|成本/i], ['code', '料號', /料號|品號|編號|part|code|sku/i], ['nameEn', '英文品名（英文報價用）', /英文品名|英文名稱|english name|description/i], ['specEn', '英文規格（英文報價用）', /英文規格|english spec/i]];
 var head = [], rows = [], map = {}, items = [];
-var SAMPLE = [['料號', '品名', '規格', '數量', '單位', '單價'],
-  ['HB-M8-30', '不鏽鋼六角螺栓', 'SUS304 M8×30', 2000, 'pcs', 3.2], ['HN-M8', '不鏽鋼六角螺帽', 'SUS304 M8', 2000, 'pcs', 1.1], ['FW-M8', '平華司', 'SUS304 M8 t1.6', 4000, 'pcs', 0.45],
-  ['BR-6204', '深溝滾珠軸承', '6204ZZ', 300, 'pcs', 38], ['SP-0832', '壓縮彈簧', '線徑0.8 外徑8 L32', 1500, 'pcs', 2.6], ['AL-BK-120', '鋁合金固定座', 'A6061 陽極黑 120mm', 200, 'pcs', 86],
-  ['PN-6-40', '定位銷', 'SUJ2 Ø6×40', 800, 'pcs', 4.8], ['CS-M5-12', '內六角螺絲', '12.9級 M5×12', 5000, 'pcs', 1.35], ['GK-80', '耐油墊片', 'NBR Ø80', 600, 'pcs', 9.5], ['BX-01', '出口紙箱', '五層 60×40×30', 40, 'box', 65]];
+var SAMPLE = [['料號', '品名', '規格', '數量', '單位', '單價', '英文品名', '英文規格'],
+  ['HB-M8-30', '不鏽鋼六角螺栓', 'SUS304 M8×30', 2000, 'pcs', 3.2, 'Stainless Hex Bolt', 'SUS304 M8×30'], ['HN-M8', '不鏽鋼六角螺帽', 'SUS304 M8', 2000, 'pcs', 1.1, 'Stainless Hex Nut', 'SUS304 M8'], ['FW-M8', '平華司', 'SUS304 M8 t1.6', 4000, 'pcs', 0.45, 'Flat Washer', 'SUS304 M8 t1.6'],
+  ['BR-6204', '深溝滾珠軸承', '6204ZZ', 300, 'pcs', 38, 'Deep Groove Ball Bearing', '6204ZZ'], ['SP-0832', '壓縮彈簧', '線徑0.8 外徑8 L32', 1500, 'pcs', 2.6, 'Compression Spring', 'Wire 0.8 OD 8 L32'], ['AL-BK-120', '鋁合金固定座', 'A6061 陽極黑 120mm', 200, 'pcs', 86, 'Aluminum Mounting Bracket', 'A6061 Black Anodized 120mm'],
+  ['PN-6-40', '定位銷', 'SUJ2 Ø6×40', 800, 'pcs', 4.8, 'Dowel Pin', 'SUJ2 Ø6×40'], ['CS-M5-12', '內六角螺絲', '12.9級 M5×12', 5000, 'pcs', 1.35, 'Socket Head Cap Screw', 'Grade 12.9 M5×12'], ['GK-80', '耐油墊片', 'NBR Ø80', 600, 'pcs', 9.5, 'Oil-Resistant Gasket', 'NBR Ø80'], ['BX-01', '出口紙箱', '五層 60×40×30', 40, 'box', 65, 'Export Carton', '5-ply 60×40×30']];
 var L = {
   zh: { title: '報 價 單', sub: 'QUOTATION', no: '報價單號', date: '報價日期', cust: '客戶名稱', contact: '聯絡人', valid: '有效期限', terms: '交貨條件', cur: '幣別', cols: ['#', '料號', '品名 / 規格', '數量', '單位', '單價', '金額'], sub2: '小計', disc: '折扣', tax: '營業稅 5%', inc: '（含稅）', zero: '營業稅（零稅率）', total: '總計', sign1: '報價人簽章', sign2: '客戶確認回簽', days: '天', empty: '先在左邊匯入價格表或載入範例資料' },
   en: { title: 'QUOTATION', sub: '報價單', no: 'Quote No.', date: 'Date', cust: 'Customer', contact: 'Attn.', valid: 'Valid until', terms: 'Terms', cur: 'Currency', cols: ['#', 'Part No.', 'Description', 'Qty', 'Unit', 'Unit Price', 'Amount'], sub2: 'Subtotal', disc: 'Discount', tax: 'VAT 5%', inc: '(tax incl.)', zero: 'VAT (zero-rated export)', total: 'Total', sign1: 'Authorized Signature', sign2: 'Customer Acceptance', days: 'days', empty: 'Import a price list on the left, or load the sample data.' }
@@ -164,7 +164,7 @@ $('file').onchange = function () { if (this.files[0]) handleFile(this.files[0]);
 ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('on'); }); });
 ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('on'); }); });
 drop.addEventListener('drop', function (e) { if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
-function loadSample() { setData(SAMPLE.map(function (r) { return r.slice(); })); $('msg').className = 'msg'; $('msg').textContent = '已載入範例：10 項五金零件（虛構資料）。'; }
+function loadSample() { setData(SAMPLE.map(function (r) { return r.slice(); })); $('msg').className = 'msg'; $('msg').textContent = '已載入範例：10 項五金零件（虛構資料，含英文品名，切到英文報價單就會換成英文）。'; }
 function downloadSample() { download('範例價格表.csv', toCSV(SAMPLE)); }
 
 /* ---------- 欄位對應與計算 ---------- */
@@ -177,7 +177,7 @@ function setData(data) {
 $('mapping').onchange = function (e) { map[e.target.dataset.k] = +e.target.value; buildItems(); };
 function num(v) { var n = parseFloat(String(v).replace(/[,，$ NT]/g, '')); return isNaN(n) ? 0 : n; }
 function cell(r, k) { return map[k] >= 0 && r[map[k]] != null ? String(r[map[k]]).trim() : ''; }
-function buildItems() { items = rows.map(function (r) { return { code: cell(r, 'code'), name: cell(r, 'name'), spec: cell(r, 'spec'), qty: num(cell(r, 'qty')) || 1, unit: cell(r, 'unit'), cost: num(cell(r, 'price')) }; }).filter(function (i) { return i.name || i.code; }); render(); }
+function buildItems() { items = rows.map(function (r) { return { code: cell(r, 'code'), name: cell(r, 'name'), spec: cell(r, 'spec'), qty: num(cell(r, 'qty')) || 1, unit: cell(r, 'unit'), cost: num(cell(r, 'price')), nameEn: cell(r, 'nameEn'), specEn: cell(r, 'specEn') }; }).filter(function (i) { return i.name || i.code; }); render(); }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function calc() {
   var cur = $('cur').value, rate = cur === 'TWD' ? 1 : (num($('rate').value) || 1), mk = 1 + num($('markup').value) / 100, dp = cur === 'JPY' || cur === 'TWD' ? (cur === 'TWD' ? 1 : 0) : 2;
@@ -195,16 +195,16 @@ function upperTW(n) {
 }
 function quoteNo() { return 'Q' + $('date').value.replace(/-/g, '') + '-01'; }
 function render() {
-  var t = L[$('lang').value], c = calc(), d = new Date($('date').value || Date.now()); d.setDate(d.getDate() + (num($('valid').value) || 30));
+  var en = $('lang').value === 'en', t = L[$('lang').value], c = calc(), d = new Date($('date').value || Date.now()); d.setDate(d.getDate() + (num($('valid').value) || 30));
   var h = '<div class="ph"><div class="co"><b>禾豐精密五金有限公司</b><span>HEFENG PRECISION HARDWARE CO., LTD.（虛構公司，示範用）</span></div><div class="tt"><h3>' + t.title + '</h3><div>' + t.sub + '</div></div></div>';
   h += '<div class="meta"><div><span>' + t.cust + '</span>' + esc($('cust').value) + '</div><div><span>' + t.no + '</span>' + quoteNo() + '</div><div><span>' + t.contact + '</span>' + esc($('contact').value) + '</div><div><span>' + t.date + '</span>' + ($('date').value || '') + '</div><div><span>' + t.terms + '</span>' + esc($('terms').value) + '</div><div><span>' + t.valid + '</span>' + d.toISOString().slice(0, 10) + '</div><div><span>' + t.cur + '</span>' + c.cur + '</div></div>';
   if (!items.length) { $('paper').innerHTML = h + '<div class="empty">' + t.empty + '</div>'; return; }
   h += '<div class="tbl-wrap"><table><thead><tr>' + t.cols.map(function (x, i) { return '<th' + (i >= 3 && i !== 4 ? ' class="n"' : '') + '>' + x + '</th>'; }).join('') + '<th class="rm"></th></tr></thead><tbody>';
-  c.lines.forEach(function (l, k) { h += '<tr><td>' + (k + 1) + '</td><td>' + esc(l.i.code) + '</td><td><b>' + esc(l.i.name) + '</b><br><span style="color:var(--muted)">' + esc(l.i.spec) + '</span></td><td class="n"><input class="q" data-k="' + k + '" value="' + l.i.qty + '" inputmode="numeric"></td><td>' + esc(l.i.unit) + '</td><td class="n">' + fm(l.up, c.dp) + '</td><td class="n">' + fm(l.amt, c.dp) + '</td><td class="rm"><button data-del="' + k + '" title="移除這一列">✕</button></td></tr>'; });
+  c.lines.forEach(function (l, k) { h += '<tr><td>' + (k + 1) + '</td><td>' + esc(l.i.code) + '</td><td><b>' + esc(en && l.i.nameEn || l.i.name) + '</b><br><span style="color:var(--muted)">' + esc(en && l.i.specEn || l.i.spec) + '</span></td><td class="n"><input class="q" data-k="' + k + '" value="' + l.i.qty + '" inputmode="numeric"></td><td>' + esc(l.i.unit) + '</td><td class="n">' + fm(l.up, c.dp) + '</td><td class="n">' + fm(l.amt, c.dp) + '</td><td class="rm"><button data-del="' + k + '" title="移除這一列">✕</button></td></tr>'; });
   h += '</tbody></table></div><div class="sumbox"><table><tr><td>' + t.sub2 + '</td><td class="n">' + fm(c.sub, c.dp) + '</td></tr>';
   if (c.disc) h += '<tr><td>' + t.disc + ' ' + num($('disc').value) + '%</td><td class="n">-' + fm(c.disc, c.dp) + '</td></tr>';
   if (c.mode === 'add') h += '<tr><td>' + t.tax + '</td><td class="n">' + fm(c.tax, c.dp) + '</td></tr>';
-  if (c.mode === 'zero') h += '<tr><td>' + t.zero + '</td><td class="n">0</td></tr>';
+  if (c.mode === 'zero') h += '<tr><td>' + t.zero + '</td><td class="n">' + fm(0, c.dp) + '</td></tr>';
   h += '<tr class="t"><td>' + t.total + ' ' + c.cur + (c.mode === 'inc' ? ' ' + t.inc : '') + '</td><td class="n">' + fm(c.total, c.dp) + '</td></tr></table></div>';
   if (c.cur === 'TWD' && $('lang').value === 'zh') h += '<div class="cap">新台幣 ' + upperTW(c.total) + '</div>';
   if ($('note').value.trim()) h += '<div class="notes">' + esc($('note').value) + '</div>';
@@ -219,7 +219,7 @@ function toCSV(rows) { return '\ufeff' + rows.map(function (r) { return r.map(fu
 function download(name, text) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' })); a.download = name; a.click(); }
 function exportCSV() {
   var t = L[$('lang').value], c = calc(), rows = [[t.title, quoteNo()], [t.cust, $('cust').value], [t.date, $('date').value], [t.cur, c.cur], [], t.cols];
-  c.lines.forEach(function (l, k) { rows.push([k + 1, l.i.code, l.i.name + ' ' + l.i.spec, l.i.qty, l.i.unit, l.up, l.amt]); });
+  var en = $('lang').value === 'en'; c.lines.forEach(function (l, k) { rows.push([k + 1, l.i.code, (en && l.i.nameEn || l.i.name) + ' ' + (en && l.i.specEn || l.i.spec), l.i.qty, l.i.unit, l.up, l.amt]); });
   rows.push([], ['', '', '', '', '', t.sub2, c.sub]); if (c.disc) rows.push(['', '', '', '', '', t.disc, -c.disc]); if (c.tax) rows.push(['', '', '', '', '', t.tax, c.tax]); rows.push(['', '', '', '', '', t.total, c.total]);
   download(quoteNo() + '.csv', toCSV(rows));
 }

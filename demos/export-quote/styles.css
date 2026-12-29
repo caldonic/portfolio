@@ -216,3 +216,5 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0 36px}
   .print-target{position:absolute;left:0;top:0;width:210mm;min-height:297mm;box-shadow:none;border:0;margin:0;padding:16mm 15mm;transform:none!important}
   .demo-bar,.top,.toast{display:none}
 }
+
+@media (max-width:560px){.tabs{flex-wrap:wrap;gap:0}.tab{padding:9px 9px 8px;font-size:14px}}

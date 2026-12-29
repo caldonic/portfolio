@@ -21,6 +21,7 @@
     DAP: "DHL 送到客戶門口，運費我方先付含在報價；進口關稅由客戶負擔。"
   };
   var METHOD_EN = { sea: "Sea freight", dhl: "DHL Express" };
+  var REP_EN = { "王小明（示範）": "Wang Hsiao-ming", "陳怡君（示範）": "Chen Yi-chun" };
 
   var state;
   function defaultState(cid) {
@@ -219,7 +220,7 @@
       return;
     }
     var r = C.quote(ERP, snap.input);
-    $("#q-note").textContent = snap.no + "｜" + r.customer.name + "｜可以直接列印，或在列印視窗選「另存為 PDF」寄給客戶。";
+    $("#q-note").textContent = snap.no + "｜" + r.customer.name + "｜" + (r.approval === "none" ? "可以直接列印，或在列印視窗選「另存為 PDF」寄給客戶。" : (r.approval === "gm" ? "毛利偏低，要等總經理核准" : "毛利偏低，要等業務經理核准") + "後再寄給客戶（核准單在「內部單據」）。");
     $("#paper-quotation").innerHTML = quotationHTML(snap, r);
     $("#paper-approval").innerHTML = approvalHTML(snap, r);
     $("#paper-picking").innerHTML = pickingHTML(snap, r);
@@ -268,7 +269,7 @@
       "<div><b>Origin</b>Made in Taiwan</div></div>" +
       '<div style="margin-top:14px"><b style="font-size:10.5px;letter-spacing:.06em;color:#667">REMARKS</b><ol style="margin:4px 0 0;padding-left:18px">' + remarks.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ol></div>" +
       '<div class="sign"><div>For ' + esc(ERP.company.nameEn) + "<br>Authorized Signature</div><div>Accepted by Buyer<br>Signature &amp; Date</div></div>" +
-      '<div class="foot">DEMO DOCUMENT — fictional company, customer, prices and freight rates. Prepared by ' + esc(snap.rep.replace(/（示範）/, "")) + " with the Export Quotation System (demo).</div>";
+      '<div class="foot">DEMO DOCUMENT — fictional company, customer, prices and freight rates. Prepared by ' + esc(REP_EN[snap.rep] || snap.rep.replace(/（示範）/, "")) + " with the Export Quotation System (demo).</div>";
   }
 
   function approvalHTML(snap, r) {
